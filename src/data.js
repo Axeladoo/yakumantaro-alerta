@@ -272,9 +272,9 @@ export const SUSTAINABILITY_METRICS = {
     pwaCloudOpt: { label: 'PWA en nube optimizada (Vercel Hobby)', value: 0.63, reduction: '-96.7%', unit: 'g CO2e/op' },
   },
   alternatives: [
-    { name: 'Proceso manual actual (papel / llamadas)', score: 1.80, max: 5, highlight: false, note: 'Alta latencia, sin trazabilidad ni aviso oportuno pre-compuerta.' },
-    { name: 'Red de sensores IoT propietarios 24/7', score: 1.75, max: 5, highlight: false, note: 'Costo CAPEX/OPEX inviable para juntas locales; alta huella embebida.' },
-    { name: 'YakuMantaro PWA Offline-First + SMS 2G', score: 3.85, max: 5, highlight: true, note: 'Costo cero en hosting Hobby, inclusión 2G/Quechua Wanka y mínima huella SCI.' },
+    { name: 'Alternativa A — Situación actual manual', score: 1.80, max: 4, highlight: false, note: 'Alta latencia, sin trazabilidad ni aviso oportuno pre-compuerta.' },
+    { name: 'Alternativa B — Red IoT propietaria + App nativa', score: 1.75, max: 4, highlight: false, note: 'CAPEX/OPEX inviable para juntas locales; alta huella embebida.' },
+    { name: 'Alternativa C — PWA ligera YakuMantaro Alerta + SMS + Quechua (Elegida)', score: 3.85, max: 4, highlight: true, note: 'Hosting gratuito, offline-first, inclusión 2G/Quechua Wanka y mínima huella SCI.' },
   ],
   ods: [
     { code: 'ODS 6', role: 'Principal', title: 'Agua limpia y saneamiento', detail: 'Meta 6.3 y 6.4: vigilancia participativa contra contaminación hídrica en riego agrícola.' },

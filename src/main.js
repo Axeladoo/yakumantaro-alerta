@@ -35,11 +35,14 @@ import {
 const state = {
   lang: 'es',
   smsLang: 'es',
-  activeTab: 'mod1',
+  activeRole: 'farmer',
+  activeSubtabs: {
+    farmer: 'farmer-alert',
+    tech: 'tech-validate',
+  },
   activeSector: 'El Mantaro',
   simulatedOffline: false,
   isSpeaking: false,
-  juntaMode: false,
   totalWebpSavedKb: 0,
   compressedPhoto: null,
   sectorWater: JSON.parse(JSON.stringify(SECTOR_INITIAL_WATER)),
@@ -152,11 +155,13 @@ function applyLanguage(lang) {
   updateConnectivityUI();
   if (state.lastEvaluation) {
     renderHeroSemaphore(state.lastEvaluation);
+    renderFarmerSimpleView(state.lastEvaluation);
     renderSmsPhone(state.lastEvaluation);
+    renderTechSmsPreview(state.lastEvaluation);
   }
 }
 
-// ===== EVALUACIÓN ECA Y RENDER DEL SEMÁFORO HERO + MÓDULO 2 =====
+// ===== EVALUACIÓN ECA Y RENDER DEL SEMÁFORO HERO, AGRICULTOR Y TÉCNICO =====
 async function evaluateSectorAndRender(sectorName, customValues = null) {
   const base = state.sectorWater[sectorName] || state.sectorWater['El Mantaro'];
   const payload = customValues
@@ -183,8 +188,10 @@ async function evaluateSectorAndRender(sectorName, customValues = null) {
   const result = await callApiOrOffline('/api/evaluate-eca', payload, evaluateEcaWater);
   state.lastEvaluation = result;
   renderHeroSemaphore(result);
+  renderFarmerSimpleView(result);
   renderEcaDetails(result);
   renderSmsPhone(result);
+  renderTechSmsPreview(result);
   syncEcaFormInputs(sectorName);
   return result;
 }
@@ -242,6 +249,88 @@ function renderHeroSemaphore(ev) {
       : 'API Vercel /api/evaluate-eca';
 }
 
+function renderFarmerSimpleView(ev) {
+  const card = $('#farmer-water-card');
+  if (!card) return;
+
+  const statusLower = ev.status.toLowerCase();
+  card.classList.remove('status-verde', 'status-ambar', 'status-rojo');
+  card.classList.add(`status-${statusLower}`);
+
+  $('#farmer-light-green').classList.toggle('active', ev.status === 'VERDE');
+  $('#farmer-light-amber').classList.toggle('active', ev.status === 'AMBAR');
+  $('#farmer-light-red').classList.toggle('active', ev.status === 'ROJO');
+
+  const sectorInfo = state.sectorWater[ev.sector];
+  $('#farmer-sector-label').textContent = sectorInfo ? sectorInfo.canal : `Sector ${ev.sector} · Canal CIMIRM`;
+
+  const isQu = state.lang === 'qu';
+  const copy = {
+    VERDE: {
+      titleEs: 'VERDE · Puedes regar con normalidad',
+      titleQu: 'QUMIR · Chakra hichay allinmi',
+      textEs: 'El agua del canal está en nivel seguro para tus cultivos. Abre la compuerta en tu turno habitual.',
+      textQu: 'CIMIRM yakuqa allinmi kachkan. Turnuykipi punkuta kichay hinaspa chakraykita hichay.',
+      tipsEs: [
+        'Abre tu compuerta en el horario asignado por la Junta.',
+        'Si notas espuma o color extraño luego, envía un reporte anónimo.',
+      ],
+      tipsQu: [
+        'Junta nisqan horapi punkuykita kichay.',
+        'Qanra yakuta rikuspqa, pakasqa willakuyta apachiy.',
+      ],
+    },
+    AMBAR: {
+      titleEs: 'ÁMBAR · Precaución antes de abrir compuertas',
+      titleQu: 'QILLU · Rikchay, manaraq punku kichaspa',
+      textEs: 'Hay una alerta preventiva o un reporte ciudadano en revisión. Revisa el agua antes de regar.',
+      textQu: 'Yakuqa qawanapaqmi kachkan. Punkuta ama utqaylla kichaychu, Junta/UNCP willakuyta suyay.',
+      tipsEs: [
+        'Observa el color y olor del canal antes de abrir tu toma.',
+        'Evita regar hortalizas de hoja hasta la confirmación de la Junta CIMIRM.',
+      ],
+      tipsQu: [
+        'Yaku llimpinta qaway manaraq chakraman yaykuchispa.',
+        'Hortalizas chakrakunata ama hichaychu Junta chiqapchanankama.',
+      ],
+    },
+    ROJO: {
+      titleEs: 'ROJO · NO abrir la compuerta',
+      titleQu: 'PUKA · CIMIRM punkuta WICHQAY',
+      textEs: 'Se detectó agua con riesgo alto para los cultivos. Retén la compuerta y espera el aviso de la Junta.',
+      textQu: 'Yakupi qanra metal llumpaymi kachkan. Punkuta wichqay, ama hichaychu chakraykita.',
+      tipsEs: [
+        'Mantén cerrada la compuerta del canal CIMIRM hasta nuevo aviso.',
+        'No riegues lechuga, papa ni hortalizas con esta agua.',
+        'Espera el SMS de confirmación cuando el agua vuelva a Verde.',
+      ],
+      tipsQu: [
+        'CIMIRM punkuta wichqasqalla hapichiy musuq willakuy chayamunankama.',
+        'Ama hichaychu papa nitaq hortalizas chakrakunata.',
+        'Qumir SMS willakuyta suyay.',
+      ],
+    },
+  }[ev.status] || {};
+
+  $('#farmer-status-title').textContent = isQu ? copy.titleQu : copy.titleEs;
+  $('#farmer-action-text').textContent = isQu ? copy.textQu : copy.textEs;
+  const tips = isQu ? copy.tipsQu : copy.tipsEs;
+  $('#farmer-action-tips').innerHTML = (tips || []).map((line) => `<li>${line}</li>`).join('');
+}
+
+function renderTechSmsPreview(ev) {
+  const esEl = $('#tech-sms-es-text');
+  if (!esEl) return;
+  const esText = ev.sms.es;
+  const quText = ev.sms.qu;
+  esEl.textContent = esText;
+  $('#tech-sms-es-len').textContent = String(esText.length);
+  $('#tech-sms-qu-text').textContent = quText;
+  $('#tech-sms-qu-len').textContent = String(quText.length);
+  const ok = esText.length <= 160 && quText.length <= 160;
+  $('#tech-sms-len-pill').textContent = ok ? '1 SMS 2G OK (≤160)' : 'Revisar largo';
+}
+
 function renderEcaDetails(ev) {
   const el = $('#eca-evaluation-details');
   const badgeClass =
@@ -287,25 +376,57 @@ function syncEcaFormInputs(sectorName) {
   $('#eca-citizen-flag').checked = Boolean(d.hasPendingCitizenReport);
 }
 
-// ===== PESTAÑAS =====
-function switchTab(tabId) {
-  state.activeTab = tabId;
-  $$('.tab-btn').forEach((btn) => {
-    const active = btn.dataset.tab === tabId;
+// ===== NAVEGACIÓN POR 3 ROLES Y SUB-PESTAÑAS =====
+function switchRole(roleId, subtabId = null) {
+  state.activeRole = roleId;
+
+  $$('.role-card-btn').forEach((btn) => {
+    const active = btn.dataset.role === roleId;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
   });
+
   $$('.nav-link').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.tabJump === tabId);
-  });
-  $$('.tab-panel').forEach((panel) => {
-    panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+    btn.classList.toggle('active', btn.dataset.roleJump === roleId);
   });
 
-  if (tabId === 'mod3') {
+  $$('.role-panel-section').forEach((panel) => {
+    panel.classList.toggle('hidden', panel.id !== `role-panel-${roleId}`);
+  });
+
+  if (subtabId && (roleId === 'farmer' || roleId === 'tech')) {
+    switchSubtab(roleId, subtabId);
+    return;
+  }
+
+  if (roleId === 'farmer' && state.activeSubtabs.farmer === 'farmer-map') {
     initMainGisMap('gis-map', state.qrSamples, getCitizenReports()).then(() => {
       invalidateMainMap();
     });
+  } else if (roleId === 'tech') {
+    renderJuntaPanel();
+  }
+}
+
+function switchSubtab(roleGroup, subtabId) {
+  state.activeSubtabs[roleGroup] = subtabId;
+
+  $$(`.subtab-btn[data-role-group="${roleGroup}"]`).forEach((btn) => {
+    const active = btn.dataset.subtab === subtabId;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  $$(`.subtab-panel[data-role-group="${roleGroup}"]`).forEach((panel) => {
+    panel.classList.toggle('hidden', panel.id !== `subpanel-${subtabId}`);
+  });
+
+  if (subtabId === 'farmer-map') {
+    initMainGisMap('gis-map', state.qrSamples, getCitizenReports()).then(() => {
+      invalidateMainMap();
+    });
+  } else if (subtabId === 'tech-validate') {
+    renderJuntaPanel();
   }
 }
 
@@ -326,10 +447,19 @@ function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') 
   URL.revokeObjectURL(url);
 }
 
-// ===== MÓDULO 1: REPORTE, WEBP Y VALIDACIÓN JUNTA / UNCP =====
+// ===== VALIDACIÓN JUNTA / UNCP =====
 function renderJuntaPanel() {
   const list = $('#junta-reports-list');
+  if (!list) return;
   const reports = getCitizenReports();
+  const validatedCount = reports.filter((r) => r.status === 'Validado y derivado a ANA/OEFA').length;
+  const pendingCount = reports.length - validatedCount;
+
+  const pendingBadge = $('#junta-pending-count');
+  const validatedBadge = $('#junta-validated-count');
+  if (pendingBadge) pendingBadge.textContent = `${pendingCount} pendiente${pendingCount === 1 ? '' : 's'}`;
+  if (validatedBadge) validatedBadge.textContent = `${validatedCount} validado${validatedCount === 1 ? '' : 's'}`;
+
   if (reports.length === 0) {
     list.innerHTML = '<p class="helper-text">No hay reportes ciudadanos preliminares registrados.</p>';
     return;
@@ -750,8 +880,8 @@ function bindEvents() {
   $('#mod4-switch-qu').addEventListener('click', () => applyLanguage('qu'));
   $('#mod4-switch-es').addEventListener('click', () => applyLanguage('es'));
 
-  // Voz
-  $('#btn-voice').addEventListener('click', () => {
+  // Voz (barra superior y botón grande del Agricultor)
+  const toggleSpeakCurrentAlert = () => {
     if (state.isSpeaking) {
       stopSpeaking();
       state.isSpeaking = false;
@@ -774,22 +904,31 @@ function bindEvents() {
       state.isSpeaking = false;
       $('#btn-voice').setAttribute('aria-pressed', 'false');
     });
-  });
+  };
+  $('#btn-voice').addEventListener('click', toggleSpeakCurrentAlert);
+  $('#btn-farmer-listen').addEventListener('click', toggleSpeakCurrentAlert);
 
-  // Accesibilidad
-  $('#btn-contrast').addEventListener('click', () => {
+  // Accesibilidad (barra superior + controles del Panel de Sustentación)
+  const toggleContrast = () => {
     const on = document.documentElement.getAttribute('data-contrast') === 'high';
     document.documentElement.setAttribute('data-contrast', on ? '' : 'high');
     $('#btn-contrast').classList.toggle('active', !on);
     $('#btn-contrast').setAttribute('aria-pressed', String(!on));
-  });
-
-  $('#btn-large-text').addEventListener('click', () => {
+    const panelBtn = $('#panel-btn-contrast');
+    if (panelBtn) panelBtn.classList.toggle('btn-primary', !on);
+  };
+  const toggleLargeText = () => {
     const on = document.documentElement.getAttribute('data-text') === 'large';
     document.documentElement.setAttribute('data-text', on ? '' : 'large');
     $('#btn-large-text').classList.toggle('active', !on);
     $('#btn-large-text').setAttribute('aria-pressed', String(!on));
-  });
+    const panelBtn = $('#panel-btn-large-text');
+    if (panelBtn) panelBtn.classList.toggle('btn-primary', !on);
+  };
+  $('#btn-contrast').addEventListener('click', toggleContrast);
+  $('#btn-large-text').addEventListener('click', toggleLargeText);
+  $('#panel-btn-contrast')?.addEventListener('click', toggleContrast);
+  $('#panel-btn-large-text')?.addEventListener('click', toggleLargeText);
 
   // Simular Offline
   $('#toggle-sim-offline').addEventListener('change', async (e) => {
@@ -810,28 +949,36 @@ function bindEvents() {
   });
   window.addEventListener('offline', updateConnectivityUI);
 
-  // Navegación y Tabs
-  $$('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  // Navegación por Roles y Sub-pestañas
+  $$('.role-card-btn').forEach((btn) =>
+    btn.addEventListener('click', () => switchRole(btn.dataset.role))
+  );
+  $$('.subtab-btn').forEach((btn) =>
+    btn.addEventListener('click', () => switchSubtab(btn.dataset.roleGroup, btn.dataset.subtab))
+  );
   $$('.nav-link').forEach((btn) =>
     btn.addEventListener('click', () => {
-      switchTab(btn.dataset.tabJump);
+      switchRole(btn.dataset.roleJump);
       $('#main-content').scrollIntoView({ behavior: 'smooth' });
     })
   );
   $('#header-cta-report').addEventListener('click', () => {
-    switchTab('mod1');
-    $('#report-form').scrollIntoView({ behavior: 'smooth' });
+    switchRole('farmer', 'farmer-report');
+    $('#role-panel-farmer').scrollIntoView({ behavior: 'smooth' });
   });
   $('#hero-btn-report').addEventListener('click', () => {
-    switchTab('mod1');
-    $('#report-form').scrollIntoView({ behavior: 'smooth' });
+    switchRole('farmer', 'farmer-report');
+    $('#role-panel-farmer').scrollIntoView({ behavior: 'smooth' });
   });
   $('#hero-btn-alert').addEventListener('click', () => {
-    switchTab('mod2');
-    $('#panel-mod2').scrollIntoView({ behavior: 'smooth' });
+    switchRole('farmer', 'farmer-alert');
+    $('#role-panel-farmer').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#farmer-shortcut-report').addEventListener('click', () => {
+    switchRole('farmer', 'farmer-report');
   });
 
-  // Selector de sector en Hero
+  // Selector de sector (sincronizado entre Hero y Vista Agricultor)
   $$('.sector-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const sec = btn.dataset.sector;
@@ -839,17 +986,6 @@ function bindEvents() {
       $$('.sector-btn').forEach((b) => b.classList.toggle('active', b.dataset.sector === sec));
       await evaluateSectorAndRender(sec);
     });
-  });
-
-  // Módulo 1: Toggle Vista Junta / UNCP
-  $('#btn-toggle-junta').addEventListener('click', () => {
-    state.juntaMode = !state.juntaMode;
-    $('#btn-toggle-junta').setAttribute('aria-pressed', String(state.juntaMode));
-    $('#junta-validation-panel').classList.toggle('hidden', !state.juntaMode);
-    if (state.juntaMode) {
-      renderJuntaPanel();
-      $('#junta-validation-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
   });
 
   // Módulo 1: GPS y Mapa Picker
@@ -1110,6 +1246,25 @@ function bindEvents() {
     try {
       await navigator.clipboard.writeText(txt);
       showToast('Texto SMS copiado al portapapeles.');
+    } catch {
+      showToast('No se pudo copiar automáticamente.', 'amber');
+    }
+  });
+
+  // Vista Técnica: botones rápidos de vista previa SMS 2G
+  $('#btn-tech-speak-sms')?.addEventListener('click', () => {
+    if (!state.lastEvaluation) return;
+    const txt = state.lang === 'qu' ? state.lastEvaluation.sms.qu : state.lastEvaluation.sms.es;
+    if (!speakAlert(txt, state.lang)) {
+      showToast('Web Speech API no disponible en este navegador.', 'amber');
+    }
+  });
+  $('#btn-tech-copy-sms')?.addEventListener('click', async () => {
+    if (!state.lastEvaluation) return;
+    const txt = state.lang === 'qu' ? state.lastEvaluation.sms.qu : state.lastEvaluation.sms.es;
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast('SMS 2G copiado al portapapeles.');
     } catch {
       showToast('No se pudo copiar automáticamente.', 'amber');
     }

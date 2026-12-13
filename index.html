@@ -59,12 +59,10 @@
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Navegación de módulos">
-        <button type="button" class="nav-link" data-tab-jump="mod1" data-i18n="navMod1">Reporte y Validación</button>
-        <button type="button" class="nav-link" data-tab-jump="mod2" data-i18n="navMod2">Semáforo ECA y SMS</button>
-        <button type="button" class="nav-link" data-tab-jump="mod3" data-i18n="navMod3">Mapa SIG y QR</button>
-        <button type="button" class="nav-link" data-tab-jump="mod4" data-i18n="navMod4">Quechua e Inclusión</button>
-        <button type="button" class="nav-link" data-tab-jump="mod5" data-i18n="navMod5">Sostenibilidad y SCI</button>
+      <nav class="main-nav" aria-label="Navegación por perfiles">
+        <button type="button" class="nav-link active" data-role-jump="farmer" data-i18n="navRoleFarmer">Agricultor / Regante</button>
+        <button type="button" class="nav-link" data-role-jump="tech" data-i18n="navRoleTech">Junta CIMIRM / Técnico UNCP</button>
+        <button type="button" class="nav-link" data-role-jump="panel" data-i18n="navRolePanel">Panel de Sustentación</button>
       </nav>
 
       <button type="button" id="header-cta-report" class="btn btn-primary btn-cta" data-i18n="ctaReport">
@@ -99,11 +97,11 @@
         <span class="pill pill-water" data-i18n="heroBadge">Canal CIMIRM · Vigilancia pre-compuerta</span>
         <h1 data-i18n="heroTitle">Estado del agua de riego en el Valle del Mantaro</h1>
         <p class="hero-lead" data-i18n="heroSubtitle">
-          Alerta temprana offline-first para proteger cultivos y suelos agrícolas frente a Plomo (Pb), Arsénico (As) y Cadmio (Cd).
+          Alerta temprana sin señal para proteger cultivos frente a Plomo (Pb), Arsénico (As) y Cadmio (Cd).
         </p>
 
         <div class="sector-picker" role="group" aria-label="Seleccionar sector piloto">
-          <span class="sector-picker-label" data-i18n="heroSectorLabel">Sector piloto activo:</span>
+          <span class="sector-picker-label" data-i18n="heroSectorLabel">Sector activo:</span>
           <div class="sector-buttons">
             <button type="button" class="sector-btn active" data-sector="El Mantaro">El Mantaro</button>
             <button type="button" class="sector-btn" data-sector="Muqui">Muqui</button>
@@ -112,13 +110,13 @@
         </div>
 
         <div class="hero-actions">
-          <button type="button" id="hero-btn-alert" class="btn btn-primary" data-i18n="heroBtnAlert">Ver alerta pre-compuerta</button>
-          <button type="button" id="hero-btn-report" class="btn btn-outline" data-i18n="heroBtnReport">Reportar anomalía</button>
+          <button type="button" id="hero-btn-alert" class="btn btn-primary" data-i18n="heroBtnAlert">Ver estado y alerta SMS</button>
+          <button type="button" id="hero-btn-report" class="btn btn-outline" data-i18n="heroBtnReport">Reportar descarga</button>
         </div>
       </div>
 
       <!-- TARJETA PROTAGONISTA SEMÁFORO ECA -->
-      <aside id="hero-semaphore-card" class="semaphore-card status-amber" aria-live="polite">
+      <aside id="hero-semaphore-card" class="semaphore-card status-ambar" aria-live="polite">
         <div class="semaphore-header">
           <div class="traffic-lights" aria-hidden="true">
             <span class="light light-green" id="light-green"></span>
@@ -132,7 +130,7 @@
         </div>
 
         <p id="hero-recommendation" class="semaphore-rec">
-          Precaución pre-compuerta: inspeccionar visualmente el canal CIMIRM, coordinar muestreo de verificación con Junta/UNCP y priorizar riego en cultivos no rastreros si persiste la anomalía.
+          Precaución pre-compuerta: inspeccionar visualmente el canal CIMIRM y verificar con Junta/UNCP antes de abrir compuertas.
         </p>
 
         <div class="param-bars" id="hero-param-bars">
@@ -147,383 +145,545 @@
     </div>
   </section>
 
-  <!-- 4) ZONA PRINCIPAL CON PESTAÑAS (4 MÓDULOS + SOSTENIBILIDAD/SCI) -->
+  <!-- 4) ZONA PRINCIPAL ORGANIZADA POR 3 ROLES -->
   <main id="main-content" class="container main-workspace">
     <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 
-    <div class="tabs-bar" role="tablist" aria-label="Módulos del sistema YakuMantaro Alerta">
-      <button type="button" role="tab" id="tab-mod1" aria-controls="panel-mod1" aria-selected="true" class="tab-btn active" data-tab="mod1" data-i18n="tab1Title">1. Reporte de Descargas</button>
-      <button type="button" role="tab" id="tab-mod2" aria-controls="panel-mod2" aria-selected="false" class="tab-btn" data-tab="mod2" data-i18n="tab2Title">2. Semáforo ECA y SMS 2G</button>
-      <button type="button" role="tab" id="tab-mod3" aria-controls="panel-mod3" aria-selected="false" class="tab-btn" data-tab="mod3" data-i18n="tab3Title">3. Mapa SIG y Custodia QR</button>
-      <button type="button" role="tab" id="tab-mod4" aria-controls="panel-mod4" aria-selected="false" class="tab-btn" data-tab="mod4" data-i18n="tab4Title">4. Inclusión y Quechua</button>
-      <button type="button" role="tab" id="tab-mod5" aria-controls="panel-mod5" aria-selected="false" class="tab-btn" data-tab="mod5" data-i18n="tab5Title">5. Sostenibilidad y SCI</button>
-    </div>
+    <!-- SELECTOR PROTAGONISTA DE 3 ROLES -->
+    <section class="role-selector-shell" aria-label="Selector de perfil del prototipo">
+      <p class="prototype-notice" data-i18n="roleSelectorNotice">
+        Prototipo académico unificado: en operación real cada perfil accede con su propia cuenta. Cambia de rol aquí para ver cómo usa la plataforma cada actor.
+      </p>
+      <h2 class="role-selector-heading" data-i18n="roleSelectorHeading">Elige el perfil para explorar el prototipo</h2>
 
-    <!-- MÓDULO 1: REPORTE GEORREFERENCIADO + PRIVACIDAD + OFFLINE + VISTA JUNTA/UNCP -->
-    <section id="panel-mod1" role="tabpanel" aria-labelledby="tab-mod1" class="tab-panel active">
-      <div class="panel-header-row">
-        <div>
-          <h2>Módulo 1 — Reporte georreferenciado de descargas (Privacidad y Offline)</h2>
-          <p class="panel-desc">Registra descargas o anomalías sin exponer datos personales (Ley N.° 29733). Compresión WebP en navegador (&le; 150 KB, sin EXIF) y respaldo automático en IndexedDB si no hay señal.</p>
-        </div>
-        <button type="button" id="btn-toggle-junta" class="btn btn-secondary" aria-pressed="false">
-          🛡️ Vista Junta / UNCP (Validar)
+      <div class="role-cards-grid" role="tablist" aria-label="Perfiles de usuario de YakuMantaro Alerta">
+        <button
+          type="button"
+          role="tab"
+          id="role-btn-farmer"
+          aria-controls="role-panel-farmer"
+          aria-selected="true"
+          class="role-card-btn role-farmer active"
+          data-role="farmer"
+        >
+          <span class="role-card-title" data-i18n="roleFarmerTitle">👨‍🌾 Agricultor / Regante</span>
+          <span class="role-card-sub" data-i18n="roleFarmerSub">Semáforo sencillo, SMS 2G, denuncia y mapa</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="role-btn-tech"
+          aria-controls="role-panel-tech"
+          aria-selected="false"
+          class="role-card-btn role-tech"
+          data-role="tech"
+        >
+          <span class="role-card-title" data-i18n="roleTechTitle">🏛️ Junta CIMIRM / Técnico UNCP</span>
+          <span class="role-card-sub" data-i18n="roleTechSub">Gestión, laboratorio y alertas</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="role-btn-panel"
+          aria-controls="role-panel-panel"
+          aria-selected="false"
+          class="role-card-btn role-panel"
+          data-role="panel"
+        >
+          <span class="role-card-title" data-i18n="rolePanelTitle">📊 Panel de Sustentación (SCI y ODS)</span>
+          <span class="role-card-sub" data-i18n="rolePanelSub">Indicadores del informe</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ROL 1: AGRICULTOR / REGANTE (ACTIVO POR DEFECTO)                    -->
+    <!-- =================================================================== -->
+    <section id="role-panel-farmer" role="tabpanel" aria-labelledby="role-btn-farmer" class="role-panel-section">
+      <div class="active-view-bar">
+        <span class="active-role-badge badge-role-farmer" data-i18n="activeViewFarmer">Vista activa: 👨‍🌾 Agricultor / Regante</span>
+        <span class="active-view-hint">Interfaz simple y sin jerga técnica para uso diario en campo</span>
+      </div>
+
+      <div class="subtabs-bar" role="tablist" aria-label="Opciones del Agricultor">
+        <button type="button" role="tab" aria-selected="true" class="subtab-btn active" data-role-group="farmer" data-subtab="farmer-alert" data-i18n="farmerSub1">
+          Estado del Agua y Alerta SMS
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-role-group="farmer" data-subtab="farmer-report" data-i18n="farmerSub2">
+          Reportar Descarga
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-role-group="farmer" data-subtab="farmer-map" data-i18n="farmerSub3">
+          Mapa de Suelos (Solo lectura)
         </button>
       </div>
 
-      <div class="two-col-grid">
-        <form id="report-form" class="card form-card" novalidate>
-          <h3>Nuevo reporte ciudadano anónimo</h3>
-          <div class="privacy-banner">
-            <strong>Protección anti-represalias (Ley N.° 29733):</strong> No solicitamos nombre, DNI ni celular. El sistema genera un código interno anónimo <code>DEN-XXXX</code> y elimina metadatos EXIF de las fotos.
-          </div>
-
-          <div class="form-row">
-            <label for="rep-anomaly">Tipo de anomalía *</label>
-            <select id="rep-anomaly" required>
-              <option value="desague_domestico">Desagüe doméstico / municipal</option>
-              <option value="descarga_productiva">Descarga productiva / industrial / minera</option>
-              <option value="coloracion_anomala" selected>Coloración anómala del agua (ocre/gris/turbia)</option>
-              <option value="espuma_sedimentos">Espuma persistente / sedimentos metálicos</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="rep-sector">Sector del corredor Jauja–Huancayo *</label>
-            <select id="rep-sector" required>
-              <option value="El Mantaro">El Mantaro (Canal CIMIRM)</option>
-              <option value="Muqui">Muqui</option>
-              <option value="Muquiyauyo">Muquiyauyo</option>
-              <option value="Otro sector del Valle">Otro sector del Valle del Mantaro</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="rep-desc">Descripción breve del hallazgo *</label>
-            <textarea id="rep-desc" rows="3" required placeholder="Ej.: Agua con color ocre oscuro y olor metálico a 200 m antes de la compuerta lateral del canal CIMIRM..."></textarea>
-          </div>
-
-          <div class="form-row">
-            <label>Ubicación georreferenciada (tramo operativo)</label>
-            <div class="coord-inputs">
-              <input type="number" id="rep-lat" step="0.0001" value="-11.8235" aria-label="Latitud" />
-              <input type="number" id="rep-lng" step="0.0001" value="-75.3881" aria-label="Longitud" />
-              <button type="button" id="btn-get-gps" class="btn btn-outline btn-sm">📍 Obtener GPS</button>
-              <button type="button" id="btn-pick-map" class="btn btn-outline btn-sm">🗺️ Elegir en mapa</button>
-            </div>
-            <div id="picker-map-wrap" class="picker-map-wrap hidden">
-              <p class="helper-text">Haz clic sobre el canal/sector para actualizar las coordenadas del reporte:</p>
-              <div id="picker-map" class="mini-map"></div>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label for="rep-photo">Evidencia fotográfica (compresión real WebP &le; 150 KB, sin EXIF)</label>
-            <input type="file" id="rep-photo" accept="image/*" />
-            <div id="photo-compression-result" class="compression-box hidden">
-              <img id="photo-preview" alt="Vista previa comprimida en WebP" class="photo-thumb" />
-              <div>
-                <strong id="photo-savings-title">Compresión Green IT aplicada</strong>
-                <p id="photo-savings-detail" class="helper-text"></p>
-                <span class="badge badge-green">EXIF eliminado · WebP optimizado</span>
+      <!-- SUB-PESTAÑA 1A: ESTADO DEL AGUA Y ALERTA SMS -->
+      <div id="subpanel-farmer-alert" class="subtab-panel" data-role-group="farmer">
+        <div class="two-col-grid">
+          <!-- Semáforo en lenguaje sencillo -->
+          <div id="farmer-water-card" class="card farmer-status-card status-ambar">
+            <div class="farmer-sector-row">
+              <span class="meta-kicker">Selecciona tu sector de riego:</span>
+              <div class="sector-buttons">
+                <button type="button" class="sector-btn active" data-sector="El Mantaro">El Mantaro</button>
+                <button type="button" class="sector-btn" data-sector="Muqui">Muqui</button>
+                <button type="button" class="sector-btn" data-sector="Muquiyauyo">Muquiyauyo</button>
               </div>
             </div>
+
+            <div class="farmer-signal-box">
+              <div class="traffic-lights traffic-lights-lg" aria-hidden="true">
+                <span class="light light-green" id="farmer-light-green"></span>
+                <span class="light light-amber active" id="farmer-light-amber"></span>
+                <span class="light light-red" id="farmer-light-red"></span>
+              </div>
+              <div>
+                <span class="meta-kicker" id="farmer-sector-label">Sector El Mantaro · Canal CIMIRM</span>
+                <h3 id="farmer-status-title" class="farmer-status-title">ÁMBAR · Precaución antes de regar</h3>
+              </div>
+            </div>
+
+            <div class="farmer-action-box">
+              <strong>¿Qué hacer antes de abrir la compuerta?</strong>
+              <p id="farmer-action-text"></p>
+              <ul id="farmer-action-tips" class="farmer-tips-list"></ul>
+            </div>
+
+            <button type="button" id="btn-farmer-listen" class="btn btn-primary btn-lg btn-block">
+              <span aria-hidden="true">🔊</span> <span data-i18n="farmerListenBtn">Escuchar alerta por voz</span>
+            </button>
+
+            <p class="helper-text" style="margin-top:0.65rem;margin-bottom:0;">
+              ¿Viste agua turbia o espuma en tu canal?
+              <button type="button" id="farmer-shortcut-report" class="inline-link-btn">Ir a Reportar Descarga &rarr;</button>
+            </p>
           </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Generar reporte anónimo (DEN-XXXX)</button>
-            <button type="button" id="btn-demo-fill-report" class="btn btn-ghost">Cargar caso demo</button>
-          </div>
-        </form>
+          <!-- Simulador de Celular Básico 2G (SMS) -->
+          <div class="card phone-panel">
+            <div class="phone-panel-head">
+              <h3>Simulador de Celular Básico 2G (SMS)</h3>
+              <p class="helper-text">Así recibe la alerta cualquier agricultor <strong>sin internet ni smartphone</strong> (1 SMS &le; 160 caracteres).</p>
+            </div>
 
-        <!-- RESULTADO DE ANONIMIZACIÓN + PANEL JUNTA/UNCP -->
-        <div class="stack-col">
+            <div class="sms-lang-tabs" role="group" aria-label="Idioma del SMS 2G">
+              <button type="button" id="sms-btn-es" class="btn btn-sm active">SMS Castellano</button>
+              <button type="button" id="sms-btn-qu" class="btn btn-sm">SMS Quechua Wanka</button>
+            </div>
+
+            <div class="phone-2g-frame" aria-label="Simulador de pantalla de celular básico 2G">
+              <div class="phone-2g-speaker"></div>
+              <div class="phone-2g-brand">YAKU-2G</div>
+              <div class="phone-2g-screen">
+                <div class="phone-2g-topbar">
+                  <span>▂▄▆ 2G GSM</span>
+                  <span id="sms-time">16:45</span>
+                  <span>🔋 92%</span>
+                </div>
+                <div class="phone-2g-sender">DE: YakuMantaro (CIMIRM)</div>
+                <div id="sms-text-display" class="phone-2g-msg"></div>
+                <div class="phone-2g-meta">
+                  <span id="sms-char-count">0 / 160 caracteres</span>
+                  <span id="sms-segment-ok">1 SMS OK</span>
+                </div>
+              </div>
+              <div class="phone-2g-keypad" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span>
+                <span>4</span><span>5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span>
+                <span>*</span><span>0</span><span>#</span>
+              </div>
+            </div>
+
+            <div class="phone-actions">
+              <button type="button" id="btn-speak-sms" class="btn btn-primary btn-sm">🔊 Escuchar SMS</button>
+              <button type="button" id="btn-copy-sms" class="btn btn-outline btn-sm">📋 Copiar texto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 1B: REPORTAR DESCARGA (3 PASOS RÁPIDOS) -->
+      <div id="subpanel-farmer-report" class="subtab-panel hidden" data-role-group="farmer">
+        <div class="two-col-grid">
+          <form id="report-form" class="card form-card" novalidate>
+            <div class="step-form-head">
+              <h3>Reportar descarga en 3 pasos</h3>
+              <span class="badge badge-info">🔒 Anónimo · Ley N.° 29733</span>
+            </div>
+            <p class="helper-text">No pedimos nombre, DNI ni celular. Funciona incluso sin señal (respaldo en IndexedDB).</p>
+
+            <!-- Paso 1 -->
+            <div class="form-step-block">
+              <div class="form-step-label"><span class="step-num">1</span> ¿Qué problema viste y dónde?</div>
+              <div class="form-row">
+                <label for="rep-anomaly">Tipo de problema *</label>
+                <select id="rep-anomaly" required>
+                  <option value="desague_domestico">Desagüe doméstico / municipal</option>
+                  <option value="descarga_productiva">Descarga industrial o minera</option>
+                  <option value="coloracion_anomala" selected>Agua turbia o color extraño (ocre/gris)</option>
+                  <option value="espuma_sedimentos">Espuma persistente o sedimentos</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="rep-sector">Sector *</label>
+                <select id="rep-sector" required>
+                  <option value="El Mantaro">El Mantaro (Canal CIMIRM)</option>
+                  <option value="Muqui">Muqui</option>
+                  <option value="Muquiyauyo">Muquiyauyo</option>
+                  <option value="Otro sector del Valle">Otro sector del Valle</option>
+                </select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="rep-desc">Describe brevemente lo observado *</label>
+                <textarea id="rep-desc" rows="2" required placeholder="Ej.: Agua color ocre y olor fuerte antes de la compuerta lateral..."></textarea>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="form-step-block">
+              <div class="form-step-label"><span class="step-num">2</span> Ubicación aproximada (GPS o mapa)</div>
+              <div class="coord-inputs">
+                <input type="number" id="rep-lat" step="0.0001" value="-11.8235" aria-label="Latitud" />
+                <input type="number" id="rep-lng" step="0.0001" value="-75.3881" aria-label="Longitud" />
+                <button type="button" id="btn-get-gps" class="btn btn-outline btn-sm">📍 Usar GPS</button>
+                <button type="button" id="btn-pick-map" class="btn btn-outline btn-sm">🗺️ Elegir en mapa</button>
+              </div>
+              <div id="picker-map-wrap" class="picker-map-wrap hidden">
+                <p class="helper-text">Toca el punto aproximado en el canal:</p>
+                <div id="picker-map" class="mini-map"></div>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="form-step-block">
+              <div class="form-step-label"><span class="step-num">3</span> Foto opcional (sin datos privados)</div>
+              <label for="rep-photo" class="sr-only">Subir foto</label>
+              <input type="file" id="rep-photo" accept="image/*" />
+              <p class="helper-text" style="margin-bottom:0;">Se comprime en tu equipo a WebP &le; 150 KB y borra metadatos EXIF automáticamente.</p>
+              <div id="photo-compression-result" class="compression-box hidden">
+                <img id="photo-preview" alt="Vista previa comprimida en WebP" class="photo-thumb" />
+                <div>
+                  <strong id="photo-savings-title">Compresión WebP aplicada</strong>
+                  <p id="photo-savings-detail" class="helper-text"></p>
+                  <span class="badge badge-green">EXIF eliminado · WebP &le; 150 KB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enviar reporte anónimo (DEN-XXXX)</button>
+              <button type="button" id="btn-demo-fill-report" class="btn btn-ghost">Cargar ejemplo</button>
+            </div>
+          </form>
+
+          <!-- Constancia anónima -->
           <div id="report-receipt-card" class="card receipt-card">
             <h3>Constancia de reporte anónimo</h3>
-            <p class="helper-text">Al enviar un reporte (con o sin señal), aquí aparecerá tu código anónimo <code>DEN-XXXX</code> y la ficha estructurada lista para derivación a ANA, OEFA o Municipalidad.</p>
+            <p class="helper-text">Al enviar, recibirás un código <code>DEN-XXXX</code> para que la Junta CIMIRM y UNCP revisen el caso sin exponer tu identidad.</p>
             <div id="report-receipt-body" class="receipt-body hidden"></div>
+            <div class="privacy-banner" style="margin-top:0.85rem;margin-bottom:0;">
+              <strong>Protección anti-represalias:</strong> tu denuncia se guarda sin nombre ni teléfono y queda en cola local si no tienes señal.
+            </div>
           </div>
+        </div>
+      </div>
 
-          <div id="junta-validation-panel" class="card junta-card hidden">
-            <div class="junta-header">
+      <!-- SUB-PESTAÑA 1C: MAPA DE SUELOS (SOLO LECTURA) -->
+      <div id="subpanel-farmer-map" class="subtab-panel hidden" data-role-group="farmer">
+        <div class="mandatory-disclaimer" role="note">
+          <strong>Aviso científico obligatorio:</strong> Los datos de suelo no prueban contaminación en cultivos comestibles ni exposición clínica directa; faltan análisis sistemáticos en tejido vegetal.
+        </div>
+
+        <div class="card map-card">
+          <div class="map-header-inline">
+            <h3>Mapa de Suelos por Tramos (Solo lectura)</h3>
+            <span class="badge badge-info">Agregado por tramo · Sin parcelas individuales</span>
+          </div>
+          <div class="map-legend-row">
+            <span class="legend-item"><span class="swatch" style="background:#B91C1C"></span> El Mantaro – CIMIRM (Cd 4.28 ppm)</span>
+            <span class="legend-item"><span class="swatch" style="background:#DC2626"></span> Muqui–Muquiyauyo (Chira, 2021a)</span>
+            <span class="legend-item"><span class="swatch" style="background:#D97706"></span> Corredor Jauja–Acostambo (INGEMMET)</span>
+            <span class="legend-item"><span class="swatch" style="background:#15803D"></span> Muestra QR validada</span>
+          </div>
+          <div id="gis-map" class="gis-map" aria-label="Mapa SIG interactivo del corredor Jauja Huancayo"></div>
+        </div>
+
+        <div class="ref-studies-grid" id="ref-studies-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ROL 2: JUNTA CIMIRM / TÉCNICO UNCP (GESTIÓN, LAB Y ALERTAS)         -->
+    <!-- =================================================================== -->
+    <section id="role-panel-tech" role="tabpanel" aria-labelledby="role-btn-tech" class="role-panel-section hidden">
+      <div class="active-view-bar">
+        <span class="active-role-badge badge-role-tech" data-i18n="activeViewTech">Vista activa: 🏛️ Junta CIMIRM / Técnico UNCP</span>
+        <span class="active-view-hint">Herramientas técnicas de validación, laboratorio ECA, custodia QR y SINIA</span>
+      </div>
+
+      <div class="subtabs-bar" role="tablist" aria-label="Herramientas de Junta CIMIRM y Técnico UNCP">
+        <button type="button" role="tab" aria-selected="true" class="subtab-btn active" data-role-group="tech" data-subtab="tech-validate" data-i18n="techSub1">
+          1. Validar Reportes (Junta/UNCP)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-role-group="tech" data-subtab="tech-eca" data-i18n="techSub2">
+          2. Cargar Muestreo ECA (Técnico/ANA)
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="subtab-btn" data-role-group="tech" data-subtab="tech-qr" data-i18n="techSub3">
+          3. Custodia QR y SINIA (Laboratorio UNCP)
+        </button>
+      </div>
+
+      <!-- SUB-PESTAÑA 2A: VALIDAR REPORTES -->
+      <div id="subpanel-tech-validate" class="subtab-panel" data-role-group="tech">
+        <div id="junta-validation-panel" class="card junta-card">
+          <div class="junta-header">
+            <div>
+              <span class="badge badge-info">Rol: Junta CIMIRM / FIS–UNCP</span>
+              <h3 style="margin-top:0.35rem;">Bandeja de validación de reportes preliminares</h3>
+              <p class="helper-text" style="margin-bottom:0;">Aprueba un reporte ciudadano como <strong>"Validado y derivado a ANA/OEFA"</strong>, descarga su ficha técnica y actualiza el semáforo automáticamente.</p>
+            </div>
+            <div class="junta-counters">
+              <span class="badge badge-amber" id="junta-pending-count">0 pendientes</span>
+              <span class="badge badge-green" id="junta-validated-count">0 validados</span>
+            </div>
+          </div>
+          <div id="junta-reports-list" class="junta-list" style="margin-top:0.9rem;"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 2B: CARGAR MUESTREO ECA (TÉCNICO/ANA) -->
+      <div id="subpanel-tech-eca" class="subtab-panel hidden" data-role-group="tech">
+        <div class="tech-origin-banner" role="note">
+          <strong>Origen técnico / laboratorio:</strong> Estos valores de Pb, As, Cd y pH provienen de análisis de laboratorio UNCP o monitoreo técnico ANA — <strong>no los ingresa el agricultor</strong>. Evaluado vía <code>POST /api/evaluate-eca</code> contra D.S. N.° 004-2017-MINAM (ECA Agua Cat. 3 D1).
+        </div>
+
+        <div class="eca-reference-strip">
+          <div class="eca-chip"><strong>Pb:</strong> &le; 0.05 mg/L</div>
+          <div class="eca-chip"><strong>As:</strong> &le; 0.10 mg/L</div>
+          <div class="eca-chip"><strong>Cd:</strong> &le; 0.01 mg/L</div>
+          <div class="eca-chip"><strong>pH óptimo:</strong> 6.5 – 8.5</div>
+        </div>
+
+        <div class="two-col-grid">
+          <form id="eca-form" class="card form-card">
+            <span class="badge badge-info">Rol: Técnico UNCP / ANA</span>
+            <h3 style="margin-top:0.35rem;">Cargar resultados de muestreo de agua</h3>
+
+            <div class="preset-row">
+              <button type="button" class="btn btn-sm btn-green-soft" data-preset="verde">Escenario Verde (&lt;75%)</button>
+              <button type="button" class="btn btn-sm btn-amber-soft" data-preset="ambar">Escenario Ámbar (75–100%)</button>
+              <button type="button" class="btn btn-sm btn-red-soft" data-preset="rojo">Escenario Rojo (&gt;ECA)</button>
+            </div>
+
+            <div class="form-row">
+              <label for="eca-sector">Sector evaluado</label>
+              <select id="eca-sector">
+                <option value="El Mantaro">El Mantaro</option>
+                <option value="Muqui">Muqui</option>
+                <option value="Muquiyauyo">Muquiyauyo</option>
+              </select>
+            </div>
+
+            <div class="slider-grid">
+              <div class="form-row">
+                <label for="eca-pb">Plomo — Pb (mg/L) <span class="limit-hint">ECA: 0.05</span></label>
+                <div class="range-pair">
+                  <input type="range" id="eca-pb-range" min="0" max="0.12" step="0.002" value="0.044" />
+                  <input type="number" id="eca-pb" min="0" max="5" step="0.001" value="0.044" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="eca-as">Arsénico — As (mg/L) <span class="limit-hint">ECA: 0.10</span></label>
+                <div class="range-pair">
+                  <input type="range" id="eca-as-range" min="0" max="0.25" step="0.005" value="0.082" />
+                  <input type="number" id="eca-as" min="0" max="5" step="0.001" value="0.082" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="eca-cd">Cadmio — Cd (mg/L) <span class="limit-hint">ECA: 0.01</span></label>
+                <div class="range-pair">
+                  <input type="range" id="eca-cd-range" min="0" max="0.03" step="0.0005" value="0.0085" />
+                  <input type="number" id="eca-cd" min="0" max="2" step="0.0005" value="0.0085" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="eca-ph">pH del agua <span class="limit-hint">6.5 – 8.5</span></label>
+                <div class="range-pair">
+                  <input type="range" id="eca-ph-range" min="4.0" max="10.0" step="0.1" value="6.4" />
+                  <input type="number" id="eca-ph" min="0" max="14" step="0.1" value="6.4" />
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-inline" for="eca-citizen-flag">
+              <input type="checkbox" id="eca-citizen-flag" checked />
+              <span>Existe reporte ciudadano preliminar en verificación</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Evaluar contra ECA (/api/evaluate-eca)</button>
+            </div>
+          </form>
+
+          <!-- Diagnóstico ECA + Vista previa inmediata del SMS 2G a regantes -->
+          <div class="stack-col">
+            <div class="card">
+              <h3>Resultado técnico ECA D1</h3>
+              <div id="eca-evaluation-details" class="eval-details" style="margin-top:0.35rem;"></div>
+            </div>
+
+            <div id="tech-sms-preview-card" class="card tech-sms-card">
+              <div class="junta-item-head">
+                <div>
+                  <span class="badge badge-green">Disparo automático 2G GSM</span>
+                  <h3 style="margin-top:0.3rem;margin-bottom:0.2rem;">Vista previa del SMS a regantes</h3>
+                </div>
+                <span id="tech-sms-len-pill" class="badge badge-info">1 SMS OK</span>
+              </div>
+              <p class="helper-text">Mensaje inmediato que recibirían los agricultores del sector evaluado (sin internet):</p>
+
+              <div class="tech-sms-box">
+                <div class="tech-sms-label">Castellano (<span id="tech-sms-es-len">0</span>/160 car.)</div>
+                <p id="tech-sms-es-text" class="tech-sms-text"></p>
+              </div>
+              <div class="tech-sms-box">
+                <div class="tech-sms-label">Quechua Wanka (<span id="tech-sms-qu-len">0</span>/160 car.)</div>
+                <p id="tech-sms-qu-text" class="tech-sms-text"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="btn-tech-speak-sms" class="btn btn-sm btn-outline">🔊 Escuchar SMS</button>
+                <button type="button" id="btn-tech-copy-sms" class="btn btn-sm btn-outline">📋 Copiar SMS</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PESTAÑA 2C: CUSTODIA QR Y SINIA (LABORATORIO UNCP) -->
+      <div id="subpanel-tech-qr" class="subtab-panel hidden" data-role-group="tech">
+        <div class="two-col-grid">
+          <form id="qr-sample-form" class="card form-card">
+            <span class="badge badge-info">Rol: Laboratorio UNCP</span>
+            <h3 style="margin-top:0.35rem;">Registrar muestra y Cadena de Custodia QR</h3>
+            <p class="helper-text">Trazabilidad de campo a laboratorio para cubrir el vacío de datos en tejido vegetal comestible.</p>
+
+            <div class="form-row">
+              <label for="qr-matrix">Matriz de la muestra *</label>
+              <select id="qr-matrix" required>
+                <option value="Tejido vegetal comestible">Tejido vegetal comestible (cultivo)</option>
+                <option value="Agua">Agua de riego (Canal CIMIRM / Río Mantaro)</option>
+                <option value="Suelo">Suelo agrícola (capa arable)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="qr-crop">Cultivo o punto de muestreo *</label>
+              <input type="text" id="qr-crop" value="Lechuga / Hortaliza de hoja" placeholder="Ej.: Papa, choclo, lechuga, agua de compuerta" required />
+            </div>
+
+            <div class="form-row">
+              <label for="qr-sector">Sector (tramo agregado) *</label>
+              <select id="qr-sector" required>
+                <option value="El Mantaro">El Mantaro</option>
+                <option value="Muqui">Muqui</option>
+                <option value="Muquiyauyo">Muquiyauyo</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Registrar muestra y generar QR</button>
+            </div>
+
+            <div id="qr-generated-box" class="qr-box hidden">
+              <div id="qr-svg-container" class="qr-svg"></div>
               <div>
-                <span class="badge badge-info">Modo Validación · Junta CIMIRM / FIS–UNCP</span>
-                <h3>Revisión de reportes preliminares</h3>
+                <span class="badge badge-info" id="qr-code-badge">YM-2026-004</span>
+                <h4 id="qr-summary-title"></h4>
+                <p id="qr-payload-text" class="helper-text mono-small"></p>
+                <p class="helper-text">Escaneable con cualquier cámara móvil.</p>
               </div>
             </div>
-            <p class="helper-text">Revisa un reporte preliminar ciudadano, cámbialo a <strong>"Validado y derivado a ANA/OEFA"</strong>, descarga su ficha técnica oficial y actualiza automáticamente el semáforo del sector.</p>
-            <div id="junta-reports-list" class="junta-list"></div>
+          </form>
+
+          <div class="card">
+            <div class="custody-header">
+              <div>
+                <h3>Custodia de Muestras y Exportación SINIA</h3>
+                <p class="helper-text">Flujo: <strong>Campo &rarr; Laboratorio UNCP &rarr; Validada</strong>.</p>
+              </div>
+              <div class="export-btns">
+                <button type="button" id="btn-export-csv" class="btn btn-sm btn-outline">⬇ CSV (SINIA)</button>
+                <button type="button" id="btn-export-geojson" class="btn btn-sm btn-outline">⬇ GeoJSON (SINIA)</button>
+              </div>
+            </div>
+            <div id="custody-list" class="custody-list"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MÓDULO 2: SEMÁFORO ECA AGUA CAT 3 D1 + SIMULADOR CELULAR 2G SMS -->
-    <section id="panel-mod2" role="tabpanel" aria-labelledby="tab-mod2" class="tab-panel hidden">
-      <div class="panel-header-row">
-        <div>
-          <h2>Módulo 2 — Semáforo ECA Agua Cat. 3 (D1) y Simulador SMS 2G</h2>
-          <p class="panel-desc">Contraste automático contra <strong>D.S. N.° 004-2017-MINAM (Agua Categoría 3, Subcategoría D1: Riego de vegetales)</strong> vía <code>POST /api/evaluate-eca</code> con respaldo offline idéntico.</p>
-        </div>
-      </div>
-
-      <div class="eca-reference-strip">
-        <div class="eca-chip"><strong>Plomo (Pb):</strong> &le; 0.05 mg/L</div>
-        <div class="eca-chip"><strong>Arsénico (As):</strong> &le; 0.10 mg/L</div>
-        <div class="eca-chip"><strong>Cadmio (Cd):</strong> &le; 0.01 mg/L</div>
-        <div class="eca-chip"><strong>pH óptimo:</strong> 6.5 – 8.5 (alerta acidificación/biodisponibilidad)</div>
-      </div>
-
-      <div class="two-col-grid">
-        <form id="eca-form" class="card form-card">
-          <h3>Probar nuevo muestreo de agua en vivo</h3>
-          <p class="helper-text">Mueve los valores durante la sustentación para observar el cambio inmediato del semáforo, la recomendación de compuerta y el SMS 2G (&le; 160 caracteres).</p>
-
-          <div class="preset-row">
-            <button type="button" class="btn btn-sm btn-green-soft" data-preset="verde">Escenario Verde (&lt;75%)</button>
-            <button type="button" class="btn btn-sm btn-amber-soft" data-preset="ambar">Escenario Ámbar (75–100%)</button>
-            <button type="button" class="btn btn-sm btn-red-soft" data-preset="rojo">Escenario Rojo (&gt;ECA)</button>
-          </div>
-
-          <div class="form-row">
-            <label for="eca-sector">Sector evaluado</label>
-            <select id="eca-sector">
-              <option value="El Mantaro">El Mantaro</option>
-              <option value="Muqui">Muqui</option>
-              <option value="Muquiyauyo">Muquiyauyo</option>
-            </select>
-          </div>
-
-          <div class="slider-grid">
-            <div class="form-row">
-              <label for="eca-pb">Plomo — Pb (mg/L) <span class="limit-hint">ECA: 0.05</span></label>
-              <div class="range-pair">
-                <input type="range" id="eca-pb-range" min="0" max="0.12" step="0.002" value="0.044" />
-                <input type="number" id="eca-pb" min="0" max="5" step="0.001" value="0.044" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label for="eca-as">Arsénico — As (mg/L) <span class="limit-hint">ECA: 0.10</span></label>
-              <div class="range-pair">
-                <input type="range" id="eca-as-range" min="0" max="0.25" step="0.005" value="0.082" />
-                <input type="number" id="eca-as" min="0" max="5" step="0.001" value="0.082" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label for="eca-cd">Cadmio — Cd (mg/L) <span class="limit-hint">ECA: 0.01</span></label>
-              <div class="range-pair">
-                <input type="range" id="eca-cd-range" min="0" max="0.03" step="0.0005" value="0.0085" />
-                <input type="number" id="eca-cd" min="0" max="2" step="0.0005" value="0.0085" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label for="eca-ph">pH del agua <span class="limit-hint">Rango: 6.5 – 8.5</span></label>
-              <div class="range-pair">
-                <input type="range" id="eca-ph-range" min="4.0" max="10.0" step="0.1" value="6.4" />
-                <input type="number" id="eca-ph" min="0" max="14" step="0.1" value="6.4" />
-              </div>
-            </div>
-          </div>
-
-          <label class="checkbox-inline" for="eca-citizen-flag">
-            <input type="checkbox" id="eca-citizen-flag" checked />
-            <span>Existe reporte ciudadano preliminar en verificación en este sector</span>
-          </label>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Evaluar contra ECA (/api/evaluate-eca)</button>
-          </div>
-
-          <div id="eca-evaluation-details" class="eval-details"></div>
-        </form>
-
-        <!-- SIMULADOR CELULAR BÁSICO 2G (SMS <= 160 CARACTERES) -->
-        <div class="card phone-panel">
-          <div class="phone-panel-head">
-            <h3>Simulador de Celular Básico 2G (SMS)</h3>
-            <p class="helper-text">Inclusión rural sin smartphone ni internet móvil: alerta pre-compuerta &le; 160 caracteres (1 segmento GSM).</p>
-          </div>
-
-          <div class="sms-lang-tabs" role="group" aria-label="Idioma del SMS 2G">
-            <button type="button" id="sms-btn-es" class="btn btn-sm active">SMS Castellano</button>
-            <button type="button" id="sms-btn-qu" class="btn btn-sm">SMS Quechua Wanka</button>
-          </div>
-
-          <div class="phone-2g-frame" aria-label="Simulador de pantalla de celular básico 2G">
-            <div class="phone-2g-speaker"></div>
-            <div class="phone-2g-brand">YAKU-2G</div>
-            <div class="phone-2g-screen">
-              <div class="phone-2g-topbar">
-                <span>▂▄▆ 2G GSM</span>
-                <span id="sms-time">16:45</span>
-                <span>🔋 92%</span>
-              </div>
-              <div class="phone-2g-sender">DE: YakuMantaro (CIMIRM)</div>
-              <div id="sms-text-display" class="phone-2g-msg"></div>
-              <div class="phone-2g-meta">
-                <span id="sms-char-count">0 / 160 caracteres</span>
-                <span id="sms-segment-ok">1 SMS OK</span>
-              </div>
-            </div>
-            <div class="phone-2g-keypad" aria-hidden="true">
-              <span>1</span><span>2</span><span>3</span>
-              <span>4</span><span>5</span><span>6</span>
-              <span>7</span><span>8</span><span>9</span>
-              <span>*</span><span>0</span><span>#</span>
-            </div>
-          </div>
-
-          <div class="phone-actions">
-            <button type="button" id="btn-speak-sms" class="btn btn-primary">🔊 Escuchar audio de alerta</button>
-            <button type="button" id="btn-copy-sms" class="btn btn-outline">📋 Copiar texto SMS</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MÓDULO 3: MAPA SIG DE RIESGO DE SUELOS + CADENA DE CUSTODIA QR -->
-    <section id="panel-mod3" role="tabpanel" aria-labelledby="tab-mod3" class="tab-panel hidden">
-      <div class="panel-header-row">
-        <div>
-          <h2>Módulo 3 — Mapa SIG de riesgo de suelos (agregado por tramo) y Cadena de Custodia QR</h2>
-          <p class="panel-desc">Contraste con <strong>ECA Suelo Agrícola (D.S. N.° 011-2017-MINAM: Pb 70 mg/kg, As 50 mg/kg, Cd 1.4 mg/kg)</strong>. Ética de niveles de acceso: nunca se exponen parcelas individuales para evitar estigmatización comercial.</p>
-        </div>
-      </div>
-
-      <!-- AVISO OBLIGATORIO VISIBLE SOBRE EL MAPA -->
-      <div class="mandatory-disclaimer" role="note">
-        <strong>Aviso científico obligatorio:</strong> Los datos de suelo no prueban contaminación en cultivos comestibles ni exposición clínica directa; faltan análisis sistemáticos en tejido vegetal (vacío que cubre la cadena de custodia QR).
-      </div>
-
-      <div class="card map-card">
-        <div class="map-legend-row">
-          <span class="legend-item"><span class="swatch" style="background:#B91C1C"></span> El Mantaro – CIMIRM (Cd 4.28 ppm / 3.1× ECA)</span>
-          <span class="legend-item"><span class="swatch" style="background:#DC2626"></span> Muqui–Muquiyauyo (Chira, 2021a)</span>
-          <span class="legend-item"><span class="swatch" style="background:#D97706"></span> Corredor Jauja–Acostambo (INGEMMET, 2022)</span>
-          <span class="legend-item"><span class="swatch" style="background:#15803D"></span> Muestra QR validada</span>
-        </div>
-        <div id="gis-map" class="gis-map" aria-label="Mapa SIG interactivo del corredor Jauja Huancayo"></div>
-      </div>
-
-      <!-- TARJETAS DE DATOS REALES DE REFERENCIA -->
-      <div class="ref-studies-grid" id="ref-studies-grid"></div>
-
-      <!-- SUBMÓDULO CADENA DE CUSTODIA QR + EXPORTACIÓN SINIA -->
-      <div class="two-col-grid mt-lg">
-        <form id="qr-sample-form" class="card form-card">
-          <h3>Cadena de Custodia QR (Agua, Suelo y Tejido Vegetal)</h3>
-          <p class="helper-text">Cubre el vacío de datos en tejido vegetal comestible asegurando trazabilidad transparente desde campo hasta laboratorio UNCP.</p>
-
-          <div class="form-row">
-            <label for="qr-matrix">Matriz de la muestra *</label>
-            <select id="qr-matrix" required>
-              <option value="Tejido vegetal comestible">Tejido vegetal comestible (cultivo)</option>
-              <option value="Agua">Agua de riego (Canal CIMIRM / Río Mantaro)</option>
-              <option value="Suelo">Suelo agrícola (capa arable)</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="qr-crop">Tipo de cultivo / detalle *</label>
-            <input type="text" id="qr-crop" value="Lechuga / Hortaliza de hoja" placeholder="Ej.: Papa, choclo, lechuga, zanahoria, agua de compuerta" required />
-          </div>
-
-          <div class="form-row">
-            <label for="qr-sector">Sector (tramo agregado) *</label>
-            <select id="qr-sector" required>
-              <option value="El Mantaro">El Mantaro</option>
-              <option value="Muqui">Muqui</option>
-              <option value="Muquiyauyo">Muquiyauyo</option>
-            </select>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Registrar muestra y generar QR</button>
-          </div>
-
-          <div id="qr-generated-box" class="qr-box hidden">
-            <div id="qr-svg-container" class="qr-svg"></div>
-            <div>
-              <span class="badge badge-info" id="qr-code-badge">YM-2026-004</span>
-              <h4 id="qr-summary-title"></h4>
-              <p id="qr-payload-text" class="helper-text mono-small"></p>
-              <p class="helper-text">Escaneable en vivo durante la sustentación con cualquier cámara móvil.</p>
-            </div>
-          </div>
-        </form>
-
-        <div class="card">
-          <div class="custody-header">
-            <div>
-              <h3>Registro de Custodia y Exportación SINIA</h3>
-              <p class="helper-text">Avanza el estado: <strong>Tomada en campo &rarr; En laboratorio UNCP &rarr; Validada</strong> y exporta en formato interoperable SINIA.</p>
-            </div>
-            <div class="export-btns">
-              <button type="button" id="btn-export-csv" class="btn btn-sm btn-outline">⬇ CSV (SINIA)</button>
-              <button type="button" id="btn-export-geojson" class="btn btn-sm btn-outline">⬇ GeoJSON (SINIA)</button>
-            </div>
-          </div>
-          <div id="custody-list" class="custody-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MÓDULO 4: INCLUSIÓN Y QUECHUA WANKA -->
-    <section id="panel-mod4" role="tabpanel" aria-labelledby="tab-mod4" class="tab-panel hidden">
-      <div class="panel-header-row">
-        <div>
-          <h2>Módulo 4 — Inclusión, Quechua Wanka y Accesibilidad Rural</h2>
-          <p class="panel-desc">Diseño universal para agricultores y adultos mayores del valle del Mantaro: traducción funcional Castellano / Quechua Wanka, lectura por voz (Web Speech API), alto contraste, texto grande e iconografía semafórica clara.</p>
-        </div>
-        <div class="inclusion-quick-btns">
-          <button type="button" id="mod4-switch-qu" class="btn btn-primary btn-sm">Cambiar interfaz a Quechua Wanka</button>
-          <button type="button" id="mod4-switch-es" class="btn btn-outline btn-sm">Volver a Castellano</button>
-        </div>
-      </div>
-
-      <div id="phrasebook-grid" class="phrasebook-grid"></div>
-    </section>
-
-    <!-- PESTAÑA 5: PANEL DE SOSTENIBILIDAD, GREEN IT Y SCI (SUSTENTACIÓN) -->
-    <section id="panel-mod5" role="tabpanel" aria-labelledby="tab-mod5" class="tab-panel hidden">
-      <div class="panel-header-row">
-        <div>
-          <h2>Sostenibilidad, Green IT e Indicadores del Informe Técnico</h2>
-          <p class="panel-desc">Evidencia cuantitativa de Intensidad de Carbono del Software (<strong>SCI — ISO/IEC 21031:2024</strong>), matriz multicriterio de alternativas y alineamiento estratégico con los ODS y la PNA al 2030.</p>
-        </div>
+    <!-- =================================================================== -->
+    <!-- ROL 3: PANEL DE SUSTENTACIÓN (SCI, MULTICRITERIO, ODS Y QUECHUA)    -->
+    <!-- =================================================================== -->
+    <section id="role-panel-panel" role="tabpanel" aria-labelledby="role-btn-panel" class="role-panel-section hidden">
+      <div class="active-view-bar">
+        <span class="active-role-badge badge-role-panel" data-i18n="activeViewPanel">Vista activa: 📊 Panel de Sustentación (SCI y ODS)</span>
+        <span class="active-view-hint">Indicadores cuantitativos del informe técnico y demostración de inclusión</span>
       </div>
 
       <div class="two-col-grid">
         <div class="card">
           <span class="badge badge-green">ISO/IEC 21031:2024 · SCI</span>
-          <h3>Intensidad de Carbono del Software (R = 3 000 ops/mes)</h3>
-          <p class="helper-text">Factor de emisión de red eléctrica: <strong>SEIN Perú = 151.1 g CO₂e/kWh</strong>. Menor valor significa menor huella de carbono por operación.</p>
+          <h3 style="margin-top:0.35rem;">Intensidad de Carbono del Software (R = 3 000 ops/mes)</h3>
+          <p class="helper-text">Factor de red eléctrica: <strong>SEIN Perú = 151.1 g CO₂e/kWh</strong>. Menor valor = menor huella por operación.</p>
           <div id="sci-chart" class="bar-chart"></div>
           <div class="callout-green">
-            <strong>Resultado clave:</strong> Pasar de un servidor local 24/7 (<strong>18.92 g CO₂e/op</strong>) a una PWA serverless optimizada (<strong>0.63 g CO₂e/op</strong>) logra una reducción de <strong>96.7%</strong> en intensidad de carbono (y <strong>-95.2%</strong> u <strong>0.92 g/op</strong> bajo idéntico factor SEIN).
+            <strong>Resultado clave:</strong> De servidor local 24/7 (<strong>18.92 g CO₂e/op</strong>) a PWA serverless optimizada (<strong>0.63 g CO₂e/op</strong>) = <strong>-96.7%</strong> de huella (y <strong>-95.2%</strong> / 0.92 g/op bajo idéntico factor SEIN).
           </div>
         </div>
 
         <div class="card">
-          <span class="badge badge-info">Evaluación Multicriterio</span>
-          <h3>Comparación de alternativas tecnológicas (puntaje sobre 5.00)</h3>
-          <p class="helper-text">Evalúa costo total (CAPEX/OPEX), operación sin señal, inclusión 2G/Quechua, trazabilidad y sostenibilidad ambiental.</p>
+          <span class="badge badge-info">Evaluación Multicriterio · Escala 1 a 4</span>
+          <h3 style="margin-top:0.35rem;">Comparación de alternativas tecnológicas (puntaje sobre 4.00)</h3>
+          <p class="helper-text">Criterios ponderados: CAPEX/OPEX, operación offline, inclusión 2G/Quechua, trazabilidad y sostenibilidad.</p>
           <div id="alt-chart" class="bar-chart"></div>
         </div>
       </div>
 
       <div class="two-col-grid mt-lg">
         <div class="card">
-          <h3>Vinculación con los Objetivos de Desarrollo Sostenible (ODS)</h3>
+          <h3>Objetivos de Desarrollo Sostenible (ODS)</h3>
           <div id="ods-list" class="policy-list"></div>
         </div>
         <div class="card">
           <h3>Política Nacional del Ambiente al 2030 (PNA 2030)</h3>
           <div id="pna-list" class="policy-list"></div>
         </div>
+      </div>
+
+      <!-- Demostración Quechua Wanka y Accesibilidad -->
+      <div class="card mt-lg">
+        <div class="panel-header-row" style="margin-bottom:0.85rem;">
+          <div>
+            <span class="badge badge-info">Inclusión Rural · Quechua Wanka y Accesibilidad</span>
+            <h3 style="margin-top:0.35rem;margin-bottom:0.2rem;">Demostración en vivo de idioma, voz y accesibilidad</h3>
+            <p class="helper-text" style="margin:0;">Prueba durante la sustentación el cambio de idioma Castellano / Quechua Wanka, alto contraste, texto grande y lectura por voz.</p>
+          </div>
+          <div class="inclusion-quick-btns">
+            <button type="button" id="mod4-switch-qu" class="btn btn-primary btn-sm">Cambiar a Quechua Wanka</button>
+            <button type="button" id="mod4-switch-es" class="btn btn-outline btn-sm">Volver a Castellano</button>
+            <button type="button" id="panel-btn-contrast" class="btn btn-ghost btn-sm">◐ Alto contraste</button>
+            <button type="button" id="panel-btn-large-text" class="btn btn-ghost btn-sm">A+ Texto grande</button>
+          </div>
+        </div>
+        <div id="phrasebook-grid" class="phrasebook-grid"></div>
       </div>
     </section>
 
@@ -532,7 +692,7 @@
       <div class="card">
         <div class="section-head">
           <h2 data-i18n="feedTitle">Últimos reportes y muestreos</h2>
-          <span class="helper-text">Clasificación obligatoria visible en cada registro</span>
+          <span class="helper-text">Clasificación visible en cada registro</span>
         </div>
         <div id="latest-feed-list" class="feed-list"></div>
       </div>
@@ -555,25 +715,25 @@
         <div class="allies-grid">
           <div class="ally-pill"><strong>FIS–UNCP (RSU)</strong><span>Facultad de Ingeniería de Sistemas · Huancayo</span></div>
           <div class="ally-pill"><strong>EEA El Mantaro</strong><span>Estación Experimental Agropecuaria</span></div>
-          <div class="ally-pill"><strong>Junta de Usuarios CIMIRM</strong><span>Gestión de compuertas y turnos de riego</span></div>
+          <div class="ally-pill"><strong>Junta de Usuarios CIMIRM</strong><span>Compuertas y turnos de riego</span></div>
           <div class="ally-pill"><strong>ANA</strong><span>Autoridad Nacional del Agua (ALA Mantaro)</span></div>
-          <div class="ally-pill"><strong>OEFA</strong><span>Organismo de Evaluación y Fiscalización Ambiental</span></div>
+          <div class="ally-pill"><strong>OEFA</strong><span>Evaluación y Fiscalización Ambiental</span></div>
         </div>
       </div>
 
       <p class="method-notice" data-i18n="footerMethodNotice">
-        Aviso metodológico: Los datos históricos marcados como "Dato histórico de referencia" corresponden a estudios publicados (Chira Fernández, 2021a/b; Maquerhua Ponce y Valverde Apfata, 2012; INGEMMET, 2022). Los registros marcados como "Reporte preliminar" o simulaciones interactivas corresponden a pruebas del prototipo académico FIS–UNCP.
+        Aviso metodológico: Los datos marcados como "Dato histórico de referencia" corresponden a estudios publicados (Chira Fernández, 2021a/b; Maquerhua Ponce y Valverde Apfata, 2012; INGEMMET, 2022). Los registros marcados como "Reporte preliminar" o simulaciones corresponden al prototipo académico FIS–UNCP.
       </p>
 
       <div class="green-it-bar" role="status" aria-label="Indicador de modo Green IT">
         <span class="green-dot"></span>
         <strong data-i18n="greenBarTitle">Modo Green IT activo</strong>
         <span class="sep">|</span>
-        <span>Carga inicial ligera: <strong id="green-bundle-weight">Calculando…</strong> (objetivo &lt; 200 KB)</span>
+        <span>Carga inicial: <strong id="green-bundle-weight">Calculando…</strong> (&lt; 200 KB)</span>
         <span class="sep">|</span>
-        <span>Caché offline PWA: <strong id="green-sw-status">Verificando…</strong></span>
+        <span>Caché PWA: <strong id="green-sw-status">Verificando…</strong></span>
         <span class="sep">|</span>
-        <span>Ahorro fotos WebP: <strong id="green-webp-saved">0 KB</strong></span>
+        <span>Ahorro WebP: <strong id="green-webp-saved">0 KB</strong></span>
       </div>
     </div>
   </footer>

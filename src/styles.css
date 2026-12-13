@@ -240,6 +240,30 @@ body {
 .btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
 .btn-ghost:hover { background: var(--surface-alt); }
 .btn-sm { padding: 0.36rem 0.7rem; font-size: 0.82rem; }
+.btn-lg { padding: 0.78rem 1.25rem; font-size: 1rem; border-radius: 11px; }
+.btn-block { width: 100%; }
+.inline-link-btn {
+  background: none;
+  border: 0;
+  color: var(--water-dark);
+  font-weight: 700;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.inline-link-btn:hover { color: var(--agri); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .btn-green-soft { background: var(--agri-soft); color: #14532D; border-color: #86EFAC; }
 .btn-amber-soft { background: var(--amber-soft); color: #78350F; border-color: #FCD34D; }
 .btn-red-soft { background: var(--red-soft); color: #7F1D1D; border-color: #FCA5A5; }
@@ -417,8 +441,8 @@ body {
   font-weight: 600;
 }
 
-/* 4) Main Workspace & Tabs */
-.main-workspace { padding: 1.5rem 1rem 2.5rem; }
+/* 4) Main Workspace, 3-Role Selector & Sub-Tabs */
+.main-workspace { padding: 1.5rem 1rem 2.75rem; }
 
 .toast-region {
   position: fixed;
@@ -442,29 +466,312 @@ body {
 .toast.toast-amber { border-left-color: var(--amber); }
 .toast.toast-red { border-left-color: var(--red); }
 
-.tabs-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 0.6rem;
-  margin-bottom: 1.25rem;
-}
-.tab-btn {
+/* Protagonist 3-Role Selector */
+.role-selector-shell {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 0.55rem 0.95rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  cursor: pointer;
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem 1.25rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 6px 20px rgba(14, 52, 62, 0.07);
 }
-.tab-btn:hover { background: var(--water-soft); color: var(--water-dark); }
-.tab-btn.active {
+.prototype-notice {
+  margin: 0 0 0.55rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 9px;
+  background: var(--water-soft);
+  border-left: 4px solid var(--water);
+  color: var(--water-dark);
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+.role-selector-heading {
+  margin: 0 0 0.8rem;
+  font-size: 1.18rem;
+  color: #0B252A;
+}
+.role-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+.role-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.22rem;
+  background: #FAFDFC;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.role-card-btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--water);
+  transform: translateY(-1px);
+}
+.role-card-btn:focus-visible {
+  outline: 3px solid #0284C7;
+  outline-offset: 2px;
+}
+.role-card-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.role-card-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+.role-card-btn.role-farmer.active {
+  background: var(--agri);
+  border-color: var(--agri);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.22);
+}
+.role-card-btn.role-tech.active {
   background: var(--water);
   border-color: var(--water);
   color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(14, 116, 144, 0.22);
+}
+.role-card-btn.role-panel.active {
+  background: #1E3A5F;
+  border-color: #1E3A5F;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(30, 58, 95, 0.22);
+}
+.role-card-btn.active .role-card-sub {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Active View Badge Bar */
+.active-view-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.active-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.badge-role-farmer {
+  background: var(--agri-soft);
+  color: #14532D;
+  border: 1.5px solid #86EFAC;
+}
+.badge-role-tech {
+  background: var(--water-soft);
+  color: var(--water-dark);
+  border: 1.5px solid #7DD3FC;
+}
+.badge-role-panel {
+  background: #E0E7FF;
+  color: #1E3A8A;
+  border: 1.5px solid #A5B4FC;
+}
+.active-view-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Sub-tabs inside Farmer and Tech views */
+.subtabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+.subtab-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.52rem 0.95rem;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.subtab-btn:hover {
+  background: var(--water-soft);
+  color: var(--water-dark);
+}
+.subtab-btn.active {
+  background: #0F2D33;
+  border-color: #0F2D33;
+  color: #FFFFFF;
+}
+
+/* Farmer simple view */
+.farmer-status-card {
+  border-width: 2px;
+  border-color: var(--amber);
+}
+.farmer-status-card.status-verde { border-color: var(--green); }
+.farmer-status-card.status-ambar { border-color: var(--amber); }
+.farmer-status-card.status-rojo { border-color: var(--red); }
+.farmer-sector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+.farmer-signal-box {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 0.95rem;
+}
+.traffic-lights-lg .light {
+  width: 17px;
+  height: 17px;
+}
+.farmer-status-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.28rem;
+  line-height: 1.2;
+}
+.farmer-status-card.status-verde .farmer-status-title { color: #15803D; }
+.farmer-status-card.status-ambar .farmer-status-title { color: #B45309; }
+.farmer-status-card.status-rojo .farmer-status-title { color: #B91C1C; }
+
+.farmer-action-box {
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+.farmer-action-box p {
+  margin: 0.35rem 0 0.55rem;
+  font-size: 0.94rem;
+}
+.farmer-tips-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* 3-Step Report Form */
+.step-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+.step-form-head h3 { margin: 0; }
+.form-step-block {
+  background: #FAFDFC;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.form-step-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--water-dark);
+  margin-bottom: 0.65rem;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--water);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.map-header-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.map-header-inline h3 { margin: 0; }
+
+/* Technical view helpers */
+.junta-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.junta-counters {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.tech-origin-banner {
+  background: var(--water-soft);
+  border: 1.5px solid #7DD3FC;
+  border-left: 5px solid var(--water);
+  color: #0B3A48;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  margin-bottom: 0.95rem;
+  font-size: 0.87rem;
+}
+.tech-sms-card {
+  border: 1.5px solid #86EFAC;
+}
+.tech-sms-box {
+  background: #F0F6EC;
+  border: 1px solid #C6DBC0;
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.tech-sms-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2B5130;
+  margin-bottom: 0.25rem;
+}
+.tech-sms-text {
+  margin: 0;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #152414;
+  word-break: break-word;
 }
 
 .panel-header-row {
@@ -820,9 +1127,10 @@ input:focus, select:focus, textarea:focus {
 /* 5) Lower Two Columns */
 .lower-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.12fr 0.88fr;
   gap: 1.25rem;
-  margin-top: 1.75rem;
+  margin-top: 2rem;
+  align-items: start;
 }
 .section-head {
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem;
@@ -907,7 +1215,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Responsive */
 @media (max-width: 920px) {
-  .hero-grid, .two-col-grid, .lower-grid {
+  .hero-grid, .two-col-grid, .lower-grid, .role-cards-grid {
     grid-template-columns: 1fr;
   }
   .coord-inputs {
@@ -915,5 +1223,8 @@ input:focus, select:focus, textarea:focus {
   }
   .param-bars {
     grid-template-columns: 1fr;
+  }
+  .role-selector-shell {
+    padding: 1rem;
   }
 }
