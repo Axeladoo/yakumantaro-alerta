@@ -1,0 +1,21 @@
+{
+  "name": "YakuMantaro Alerta — Vigilancia Hídrica y Suelos Agrícolas",
+  "short_name": "YakuMantaro",
+  "description": "PWA offline-first y Green IT para monitoreo participativo y alerta temprana de metales pesados (Pb, As, Cd) en el canal CIMIRM y río Mantaro (Jauja–Huancayo, Perú).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F7F6",
+  "theme_color": "#0E7490",
+  "lang": "es-PE",
+  "categories": ["utilities", "education", "government"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

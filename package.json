@@ -1,0 +1,22 @@
+{
+  "name": "yakumantaro-alerta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA offline-first y Green IT para alerta temprana de metales pesados (Pb, As, Cd) en aguas de riego y suelos agrícolas del valle del Mantaro (Jauja–Huancayo, Junín, Perú).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
