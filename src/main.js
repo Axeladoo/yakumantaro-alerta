@@ -52,6 +52,11 @@ const state = {
   syncQueue: [],
 };
 
+const ICON_CHECK = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+const ICON_FILE = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>';
+const ICON_QR = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>';
+const ICON_VOL = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -342,7 +347,7 @@ function renderEcaDetails(ev) {
     </div>
     <p style="margin:0.25rem 0;"><strong>Diagnóstico:</strong> ${ev.reasons.join(' ')}</p>
     <p style="margin:0.25rem 0;"><strong>Acción pre-compuerta:</strong> ${ev.recommendation.es}</p>
-    <p style="margin:0.25rem 0;color:var(--text-muted);"><strong>Norma:</strong> ${ev.normative}</p>
+    <p style="margin:0.25rem 0;color:var(--muted);"><strong>Norma:</strong> ${ev.normative}</p>
   `;
 }
 
@@ -479,9 +484,9 @@ function renderJuntaPanel() {
             ${
               validated
                 ? '<span class="badge badge-green">Derivado a ANA/OEFA y semáforo actualizado</span>'
-                : `<button type="button" class="btn btn-sm btn-secondary" data-validate-token="${r.token}">✅ Validar y derivar a ANA/OEFA</button>`
+                : `<button type="button" class="btn btn-sm btn-secondary" data-validate-token="${r.token}">${ICON_CHECK} <span>Validar y derivar a ANA/OEFA</span></button>`
             }
-            <button type="button" class="btn btn-sm btn-outline" data-download-ficha="${r.token}">📄 Descargar ficha técnica</button>
+            <button type="button" class="btn btn-sm btn-outline" data-download-ficha="${r.token}">${ICON_FILE} <span>Descargar ficha técnica</span></button>
           </div>
         </div>
       `;
@@ -600,7 +605,7 @@ function renderCustodyList() {
                 ? `<button type="button" class="btn btn-sm btn-primary" data-advance-qr="${s.code}">Avanzar a: ${nextState}</button>`
                 : '<span class="badge badge-green">Cadena completada · Lista para SINIA</span>'
             }
-            <button type="button" class="btn btn-sm btn-outline" data-show-qr="${s.code}">📱 Ver QR</button>
+            <button type="button" class="btn btn-sm btn-outline" data-show-qr="${s.code}">${ICON_QR} <span>Ver QR</span></button>
           </div>
         </div>
       `;
@@ -693,8 +698,8 @@ function renderPhrasebook() {
           </div>
         </div>
         <div class="form-actions">
-          <button type="button" class="btn btn-sm btn-outline" data-say-es="${idx}">🔊 Escuchar Castellano</button>
-          <button type="button" class="btn btn-sm btn-outline" data-say-qu="${idx}">🔊 Uyariy Quechua</button>
+          <button type="button" class="btn btn-sm btn-outline" data-say-es="${idx}">${ICON_VOL} <span>Escuchar Castellano</span></button>
+          <button type="button" class="btn btn-sm btn-outline" data-say-qu="${idx}">${ICON_VOL} <span>Uyariy Quechua</span></button>
         </div>
       </article>
     `
@@ -724,21 +729,21 @@ function renderSustainabilityPanel() {
       label: sci.baselineLocal.label,
       value: `${sci.baselineLocal.value.toFixed(2)} ${sci.baselineLocal.unit}`,
       pct: 100,
-      color: '#DC2626',
+      color: '#94A39A',
       note: 'Operación continua 24/7 con consumo basal constante y sobrecarga térmica.',
     },
     {
       label: `${sci.pwaSameSein.label} (${sci.pwaSameSein.reduction})`,
       value: `${sci.pwaSameSein.value.toFixed(2)} ${sci.pwaSameSein.unit}`,
       pct: Math.max(5, (sci.pwaSameSein.value / maxSci) * 100),
-      color: '#0E7490',
+      color: '#1B7A43',
       note: 'Escala a cero (serverless) bajo el mismo factor de emisión SEIN Perú (151.1 g CO₂e/kWh).',
     },
     {
       label: `${sci.pwaCloudOpt.label} (${sci.pwaCloudOpt.reduction})`,
       value: `${sci.pwaCloudOpt.value.toFixed(2)} ${sci.pwaCloudOpt.unit}`,
       pct: Math.max(4, (sci.pwaCloudOpt.value / maxSci) * 100),
-      color: '#15803D',
+      color: '#14532D',
       note: 'Bundle < 200 KB, caché Cache-First, fotos WebP <= 150 KB y serverless en infraestructura eficiente.',
     },
   ];
@@ -747,7 +752,7 @@ function renderSustainabilityPanel() {
     .map(
       (r) => `
       <div>
-        <div class="bar-row-head"><span>${r.label}</span><span>${r.value}</span></div>
+        <div class="bar-row-head"><span>${r.label}</span><span class="bar-row-score num">${r.value}</span></div>
         <div class="bar-track"><div class="bar-fill" style="width:${r.pct.toFixed(1)}%;background:${r.color};"></div></div>
         <div class="bar-note">${r.note}</div>
       </div>
@@ -759,8 +764,8 @@ function renderSustainabilityPanel() {
     .map(
       (a) => `
       <div>
-        <div class="bar-row-head"><span>${a.name}</span><span>${a.score.toFixed(2)} / ${a.max.toFixed(2)}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(a.score / a.max) * 100}%;background:${a.highlight ? '#15803D' : '#64748B'};"></div></div>
+        <div class="bar-row-head"><span>${a.name}</span><span class="bar-row-score num">${a.score.toFixed(2)} / ${a.max.toFixed(2)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(a.score / a.max) * 100}%;background:${a.highlight ? '#14532D' : '#94A39A'};"></div></div>
         <div class="bar-note">${a.note}</div>
       </div>
     `
@@ -1138,7 +1143,7 @@ function bindEvents() {
       <p class="helper-text"><strong>Privacidad:</strong> ${res.privacyCompliance.law}. ${res.privacyCompliance.mechanism}</p>
       <p class="helper-text"><strong>Entidades sugeridas:</strong> ${res.fichaTecnica.entidadesDerivacion.join(' · ')}</p>
       <p class="helper-text"><strong>Acción pre-compuerta:</strong> ${res.fichaTecnica.accionPreCompuerta}</p>
-      <button type="button" id="btn-dl-last-ficha" class="btn btn-sm btn-outline">📄 Descargar ficha ${res.token}</button>
+      <button type="button" id="btn-dl-last-ficha" class="btn btn-sm btn-outline">${ICON_FILE} <span>Descargar ficha ${res.token}</span></button>
     `;
 
     $('#btn-dl-last-ficha').addEventListener('click', () => {

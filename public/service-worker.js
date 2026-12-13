@@ -1,9 +1,11 @@
-const CACHE_VERSION = 'yakumantaro-v1.1.0';
+const CACHE_VERSION = 'yakumantaro-v1.2.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/favicon.svg',
   '/icon.svg',
+  '/hero-mantaro.webp',
 ];
 
 self.addEventListener('install', (event) => {

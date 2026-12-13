@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0E7490" />
-  <meta name="description" content="YakuMantaro Alerta — PWA offline-first y Green IT para vigilancia temprana de metales pesados (Pb, As, Cd) en aguas de riego CIMIRM y suelos agrícolas del valle del Mantaro (Jauja–Huancayo, UNCP)." />
+  <meta name="theme-color" content="#14532D" />
+  <meta name="description" content="YakuMantaro Alerta — Plataforma PWA offline-first y Green IT para vigilancia temprana de metales pesados (Pb, As, Cd) en aguas de riego CIMIRM y suelos agrícolas del valle del Mantaro (Jauja–Huancayo, UNCP)." />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   <title>YakuMantaro Alerta — Vigilancia Hídrica y Suelos · Valle del Mantaro</title>
 </head>
 <body>
@@ -21,13 +24,16 @@
           <button type="button" id="btn-lang-qu" class="util-btn" aria-pressed="false">Quechua Wanka</button>
         </div>
         <button type="button" id="btn-voice" class="util-btn" aria-pressed="false">
-          <span aria-hidden="true">🔊</span> <span data-i18n="utilityVoice">Escuchar alerta</span>
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span data-i18n="utilityVoice">Escuchar alerta</span>
         </button>
         <button type="button" id="btn-contrast" class="util-btn" aria-pressed="false">
-          <span aria-hidden="true">◐</span> <span data-i18n="utilityContrast">Alto contraste</span>
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>
+          <span data-i18n="utilityContrast">Alto contraste</span>
         </button>
         <button type="button" id="btn-large-text" class="util-btn" aria-pressed="false">
-          <span aria-hidden="true">A+</span> <span data-i18n="utilityLargeText">Agrandar texto</span>
+          <span class="util-aa" aria-hidden="true">A+</span>
+          <span data-i18n="utilityLargeText">Agrandar texto</span>
         </button>
       </div>
 
@@ -41,18 +47,24 @@
           <span id="conn-label" data-i18n="statusOnline">En línea</span>
         </span>
         <span id="queue-pill" class="queue-pill" aria-live="polite">
-          <span data-i18n="queueLabel">En cola:</span> <strong id="queue-count">0</strong>
+          <span data-i18n="queueLabel">En cola:</span> <strong id="queue-count" class="num">0</strong>
         </span>
         <button type="button" id="btn-sync-now" class="util-btn util-sync hidden" data-i18n="syncNow">Sincronizar</button>
       </div>
     </div>
   </div>
 
-  <!-- 2) HEADER LIMPIO -->
+  <!-- 2) HEADER LIMPIO CON NUEVO ISOTIPO PLANO GREEN IT -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Inicio YakuMantaro Alerta">
-        <img src="/icon.svg" alt="" width="40" height="40" class="brand-logo" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" class="brand-logo" aria-hidden="true">
+          <path d="M32 5 C22 18 12 29 12 39 A20 20 0 0 0 32 59 Z" fill="#14532D"/>
+          <path d="M32 5 C42 18 52 29 52 39 A20 20 0 0 1 32 59 Z" fill="#1B7A43"/>
+          <path d="M32 59 V31 M15 27 L32 41 L49 27 M12 38 L32 53 L52 38" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="butt" stroke-linejoin="miter"/>
+          <circle cx="32" cy="27" r="5.2" fill="#FFFFFF"/>
+          <circle cx="32" cy="27" r="2.5" fill="#14532D"/>
+        </svg>
         <div>
           <strong class="brand-name">YakuMantaro Alerta</strong>
           <span class="brand-sub" data-i18n="brandSubtitle">Valle del Mantaro · Jauja–Huancayo · UNCP</span>
@@ -71,30 +83,13 @@
     </div>
   </header>
 
-  <!-- 3) HERO BANNER CON FONDO SVG LIGERO + SEMÁFORO PROTAGONISTA -->
+  <!-- 3) HERO FOTOGRÁFICO REALISTA (SIN VECTORIALES NI DEGRADADOS) -->
   <section id="top" class="hero" aria-label="Estado actual del agua de riego del canal CIMIRM">
-    <svg class="hero-svg-bg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#E6F4F7"/>
-          <stop offset="100%" stop-color="#F4F7F6"/>
-        </linearGradient>
-        <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#0E7490" stop-opacity="0.22"/>
-          <stop offset="50%" stop-color="#0284C7" stop-opacity="0.30"/>
-          <stop offset="100%" stop-color="#15803D" stop-opacity="0.20"/>
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="420" fill="url(#skyGrad)"/>
-      <path d="M0,250 L180,145 L360,210 L580,115 L810,200 L1060,125 L1270,190 L1440,140 L1440,420 L0,420 Z" fill="#D5EAE4" opacity="0.72"/>
-      <path d="M0,295 L240,215 L470,260 L740,195 L980,255 L1220,205 L1440,250 L1440,420 L0,420 Z" fill="#C4E1D6" opacity="0.65"/>
-      <path d="M-40,355 Q280,295 620,340 T1480,320 L1480,420 L-40,420 Z" fill="url(#riverGrad)"/>
-      <path d="M-40,382 Q360,335 760,372 T1480,352" fill="none" stroke="#0E7490" stroke-width="3" stroke-opacity="0.35" stroke-dasharray="10 8"/>
-    </svg>
+    <div class="hero-overlay" aria-hidden="true"></div>
 
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="pill pill-water" data-i18n="heroBadge">Canal CIMIRM · Vigilancia pre-compuerta</span>
+        <span class="pill pill-hero" data-i18n="heroBadge">Canal CIMIRM · Vigilancia pre-compuerta</span>
         <h1 data-i18n="heroTitle">Estado del agua de riego en el Valle del Mantaro</h1>
         <p class="hero-lead" data-i18n="heroSubtitle">
           Alerta temprana sin señal para proteger cultivos frente a Plomo (Pb), Arsénico (As) y Cadmio (Cd).
@@ -102,7 +97,7 @@
 
         <div class="sector-picker" role="group" aria-label="Seleccionar sector piloto">
           <span class="sector-picker-label" data-i18n="heroSectorLabel">Sector activo:</span>
-          <div class="sector-buttons">
+          <div class="sector-buttons hero-sector-buttons">
             <button type="button" class="sector-btn active" data-sector="El Mantaro">El Mantaro</button>
             <button type="button" class="sector-btn" data-sector="Muqui">Muqui</button>
             <button type="button" class="sector-btn" data-sector="Muquiyauyo">Muquiyauyo</button>
@@ -110,8 +105,8 @@
         </div>
 
         <div class="hero-actions">
-          <button type="button" id="hero-btn-alert" class="btn btn-primary" data-i18n="heroBtnAlert">Ver estado y alerta SMS</button>
-          <button type="button" id="hero-btn-report" class="btn btn-outline" data-i18n="heroBtnReport">Reportar descarga</button>
+          <button type="button" id="hero-btn-alert" class="btn btn-hero-solid" data-i18n="heroBtnAlert">Ver estado y alerta SMS</button>
+          <button type="button" id="hero-btn-report" class="btn btn-hero-outline" data-i18n="heroBtnReport">Reportar descarga</button>
         </div>
       </div>
 
@@ -163,10 +158,13 @@
           id="role-btn-farmer"
           aria-controls="role-panel-farmer"
           aria-selected="true"
-          class="role-card-btn role-farmer active"
+          class="role-card-btn active"
           data-role="farmer"
         >
-          <span class="role-card-title" data-i18n="roleFarmerTitle">👨‍🌾 Agricultor / Regante</span>
+          <span class="role-card-head">
+            <svg class="ico role-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            <span class="role-card-title" data-i18n="roleFarmerTitle">Agricultor / Regante</span>
+          </span>
           <span class="role-card-sub" data-i18n="roleFarmerSub">Semáforo sencillo, SMS 2G, denuncia y mapa</span>
         </button>
 
@@ -176,10 +174,13 @@
           id="role-btn-tech"
           aria-controls="role-panel-tech"
           aria-selected="false"
-          class="role-card-btn role-tech"
+          class="role-card-btn"
           data-role="tech"
         >
-          <span class="role-card-title" data-i18n="roleTechTitle">🏛️ Junta CIMIRM / Técnico UNCP</span>
+          <span class="role-card-head">
+            <svg class="ico role-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+            <span class="role-card-title" data-i18n="roleTechTitle">Junta CIMIRM / Técnico UNCP</span>
+          </span>
           <span class="role-card-sub" data-i18n="roleTechSub">Gestión, laboratorio y alertas</span>
         </button>
 
@@ -189,10 +190,13 @@
           id="role-btn-panel"
           aria-controls="role-panel-panel"
           aria-selected="false"
-          class="role-card-btn role-panel"
+          class="role-card-btn"
           data-role="panel"
         >
-          <span class="role-card-title" data-i18n="rolePanelTitle">📊 Panel de Sustentación (SCI y ODS)</span>
+          <span class="role-card-head">
+            <svg class="ico role-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            <span class="role-card-title" data-i18n="rolePanelTitle">Panel de Sustentación (SCI y ODS)</span>
+          </span>
           <span class="role-card-sub" data-i18n="rolePanelSub">Indicadores del informe</span>
         </button>
       </div>
@@ -203,7 +207,10 @@
     <!-- =================================================================== -->
     <section id="role-panel-farmer" role="tabpanel" aria-labelledby="role-btn-farmer" class="role-panel-section">
       <div class="active-view-bar">
-        <span class="active-role-badge badge-role-farmer" data-i18n="activeViewFarmer">Vista activa: 👨‍🌾 Agricultor / Regante</span>
+        <span class="active-role-badge">
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          <span data-i18n="activeViewFarmer">Vista activa: Agricultor / Regante</span>
+        </span>
         <span class="active-view-hint">Interfaz simple y sin jerga técnica para uso diario en campo</span>
       </div>
 
@@ -225,7 +232,7 @@
           <!-- Semáforo en lenguaje sencillo -->
           <div id="farmer-water-card" class="card farmer-status-card status-ambar">
             <div class="farmer-sector-row">
-              <span class="meta-kicker">Selecciona tu sector de riego:</span>
+              <span class="meta-kicker">Selecciona tu sector de riego</span>
               <div class="sector-buttons">
                 <button type="button" class="sector-btn active" data-sector="El Mantaro">El Mantaro</button>
                 <button type="button" class="sector-btn" data-sector="Muqui">Muqui</button>
@@ -252,11 +259,12 @@
             </div>
 
             <button type="button" id="btn-farmer-listen" class="btn btn-primary btn-lg btn-block">
-              <span aria-hidden="true">🔊</span> <span data-i18n="farmerListenBtn">Escuchar alerta por voz</span>
+              <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-i18n="farmerListenBtn">Escuchar alerta por voz</span>
             </button>
 
-            <p class="helper-text" style="margin-top:0.65rem;margin-bottom:0;">
-              ¿Viste agua turbia o espuma en tu canal?
+            <p class="helper-text" style="margin-top:0.8rem;margin-bottom:0;">
+              ¿Observaste agua turbia o espuma en tu canal?
               <button type="button" id="farmer-shortcut-report" class="inline-link-btn">Ir a Reportar Descarga &rarr;</button>
             </p>
           </div>
@@ -265,7 +273,7 @@
           <div class="card phone-panel">
             <div class="phone-panel-head">
               <h3>Simulador de Celular Básico 2G (SMS)</h3>
-              <p class="helper-text">Así recibe la alerta cualquier agricultor <strong>sin internet ni smartphone</strong> (1 SMS &le; 160 caracteres).</p>
+              <p class="helper-text">Así llega la alerta a celulares básicos <strong>sin internet ni smartphone</strong> (1 SMS &le; 160 caracteres).</p>
             </div>
 
             <div class="sms-lang-tabs" role="group" aria-label="Idioma del SMS 2G">
@@ -274,20 +282,29 @@
             </div>
 
             <div class="phone-2g-frame" aria-label="Simulador de pantalla de celular básico 2G">
-              <div class="phone-2g-speaker"></div>
-              <div class="phone-2g-brand">YAKU-2G</div>
-              <div class="phone-2g-screen">
-                <div class="phone-2g-topbar">
-                  <span>▂▄▆ 2G GSM</span>
-                  <span id="sms-time">16:45</span>
-                  <span>🔋 92%</span>
+              <div class="phone-2g-earpiece">
+                <span class="phone-2g-speaker"></span>
+              </div>
+              <div class="phone-2g-brand">YAKU-2G · GSM</div>
+              <div class="phone-2g-bezel">
+                <div class="phone-2g-screen">
+                  <div class="phone-2g-topbar">
+                    <span>GSM 2G</span>
+                    <span id="sms-time" class="num">16:45</span>
+                    <span class="num">BAT 92%</span>
+                  </div>
+                  <div class="phone-2g-sender">DE: YakuMantaro (CIMIRM)</div>
+                  <div id="sms-text-display" class="phone-2g-msg"></div>
+                  <div class="phone-2g-meta">
+                    <span id="sms-char-count" class="num">0 / 160 car.</span>
+                    <span id="sms-segment-ok">1 SMS OK</span>
+                  </div>
                 </div>
-                <div class="phone-2g-sender">DE: YakuMantaro (CIMIRM)</div>
-                <div id="sms-text-display" class="phone-2g-msg"></div>
-                <div class="phone-2g-meta">
-                  <span id="sms-char-count">0 / 160 caracteres</span>
-                  <span id="sms-segment-ok">1 SMS OK</span>
-                </div>
+              </div>
+              <div class="phone-2g-nav" aria-hidden="true">
+                <span class="nav-soft">MENU</span>
+                <span class="nav-dpad"></span>
+                <span class="nav-soft">SALIR</span>
               </div>
               <div class="phone-2g-keypad" aria-hidden="true">
                 <span>1</span><span>2</span><span>3</span>
@@ -298,8 +315,14 @@
             </div>
 
             <div class="phone-actions">
-              <button type="button" id="btn-speak-sms" class="btn btn-primary btn-sm">🔊 Escuchar SMS</button>
-              <button type="button" id="btn-copy-sms" class="btn btn-outline btn-sm">📋 Copiar texto</button>
+              <button type="button" id="btn-speak-sms" class="btn btn-primary btn-sm">
+                <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Escuchar SMS</span>
+              </button>
+              <button type="button" id="btn-copy-sms" class="btn btn-outline btn-sm">
+                <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copiar texto</span>
+              </button>
             </div>
           </div>
         </div>
@@ -311,9 +334,12 @@
           <form id="report-form" class="card form-card" novalidate>
             <div class="step-form-head">
               <h3>Reportar descarga en 3 pasos</h3>
-              <span class="badge badge-info">🔒 Anónimo · Ley N.° 29733</span>
+              <span class="badge badge-info">
+                <svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Anónimo · Ley N.° 29733</span>
+              </span>
             </div>
-            <p class="helper-text">No pedimos nombre, DNI ni celular. Funciona incluso sin señal (respaldo en IndexedDB).</p>
+            <p class="helper-text">No pedimos nombre, DNI ni celular. Funciona incluso sin señal (respaldo local en IndexedDB).</p>
 
             <!-- Paso 1 -->
             <div class="form-step-block">
@@ -346,10 +372,16 @@
             <div class="form-step-block">
               <div class="form-step-label"><span class="step-num">2</span> Ubicación aproximada (GPS o mapa)</div>
               <div class="coord-inputs">
-                <input type="number" id="rep-lat" step="0.0001" value="-11.8235" aria-label="Latitud" />
-                <input type="number" id="rep-lng" step="0.0001" value="-75.3881" aria-label="Longitud" />
-                <button type="button" id="btn-get-gps" class="btn btn-outline btn-sm">📍 Usar GPS</button>
-                <button type="button" id="btn-pick-map" class="btn btn-outline btn-sm">🗺️ Elegir en mapa</button>
+                <input type="number" id="rep-lat" class="num" step="0.0001" value="-11.8235" aria-label="Latitud" />
+                <input type="number" id="rep-lng" class="num" step="0.0001" value="-75.3881" aria-label="Longitud" />
+                <button type="button" id="btn-get-gps" class="btn btn-outline btn-sm">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Usar GPS</span>
+                </button>
+                <button type="button" id="btn-pick-map" class="btn btn-outline btn-sm">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                  <span>Elegir en mapa</span>
+                </button>
               </div>
               <div id="picker-map-wrap" class="picker-map-wrap hidden">
                 <p class="helper-text">Toca el punto aproximado en el canal:</p>
@@ -405,7 +437,7 @@
           <div class="map-legend-row">
             <span class="legend-item"><span class="swatch" style="background:#B91C1C"></span> El Mantaro – CIMIRM (Cd 4.28 ppm)</span>
             <span class="legend-item"><span class="swatch" style="background:#DC2626"></span> Muqui–Muquiyauyo (Chira, 2021a)</span>
-            <span class="legend-item"><span class="swatch" style="background:#D97706"></span> Corredor Jauja–Acostambo (INGEMMET)</span>
+            <span class="legend-item"><span class="swatch" style="background:#B45309"></span> Corredor Jauja–Acostambo (INGEMMET)</span>
             <span class="legend-item"><span class="swatch" style="background:#15803D"></span> Muestra QR validada</span>
           </div>
           <div id="gis-map" class="gis-map" aria-label="Mapa SIG interactivo del corredor Jauja Huancayo"></div>
@@ -420,7 +452,10 @@
     <!-- =================================================================== -->
     <section id="role-panel-tech" role="tabpanel" aria-labelledby="role-btn-tech" class="role-panel-section hidden">
       <div class="active-view-bar">
-        <span class="active-role-badge badge-role-tech" data-i18n="activeViewTech">Vista activa: 🏛️ Junta CIMIRM / Técnico UNCP</span>
+        <span class="active-role-badge">
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          <span data-i18n="activeViewTech">Vista activa: Junta CIMIRM / Técnico UNCP</span>
+        </span>
         <span class="active-view-hint">Herramientas técnicas de validación, laboratorio ECA, custodia QR y SINIA</span>
       </div>
 
@@ -442,15 +477,15 @@
           <div class="junta-header">
             <div>
               <span class="badge badge-info">Rol: Junta CIMIRM / FIS–UNCP</span>
-              <h3 style="margin-top:0.35rem;">Bandeja de validación de reportes preliminares</h3>
+              <h3 style="margin-top:0.4rem;">Bandeja de validación de reportes preliminares</h3>
               <p class="helper-text" style="margin-bottom:0;">Aprueba un reporte ciudadano como <strong>"Validado y derivado a ANA/OEFA"</strong>, descarga su ficha técnica y actualiza el semáforo automáticamente.</p>
             </div>
             <div class="junta-counters">
-              <span class="badge badge-amber" id="junta-pending-count">0 pendientes</span>
-              <span class="badge badge-green" id="junta-validated-count">0 validados</span>
+              <span class="badge badge-amber num" id="junta-pending-count">0 pendientes</span>
+              <span class="badge badge-green num" id="junta-validated-count">0 validados</span>
             </div>
           </div>
-          <div id="junta-reports-list" class="junta-list" style="margin-top:0.9rem;"></div>
+          <div id="junta-reports-list" class="junta-list" style="margin-top:1rem;"></div>
         </div>
       </div>
 
@@ -461,16 +496,16 @@
         </div>
 
         <div class="eca-reference-strip">
-          <div class="eca-chip"><strong>Pb:</strong> &le; 0.05 mg/L</div>
-          <div class="eca-chip"><strong>As:</strong> &le; 0.10 mg/L</div>
-          <div class="eca-chip"><strong>Cd:</strong> &le; 0.01 mg/L</div>
-          <div class="eca-chip"><strong>pH óptimo:</strong> 6.5 – 8.5</div>
+          <div class="eca-chip num"><strong>Pb:</strong> &le; 0.05 mg/L</div>
+          <div class="eca-chip num"><strong>As:</strong> &le; 0.10 mg/L</div>
+          <div class="eca-chip num"><strong>Cd:</strong> &le; 0.01 mg/L</div>
+          <div class="eca-chip num"><strong>pH óptimo:</strong> 6.5 – 8.5</div>
         </div>
 
         <div class="two-col-grid">
           <form id="eca-form" class="card form-card">
             <span class="badge badge-info">Rol: Técnico UNCP / ANA</span>
-            <h3 style="margin-top:0.35rem;">Cargar resultados de muestreo de agua</h3>
+            <h3 style="margin-top:0.4rem;">Cargar resultados de muestreo de agua</h3>
 
             <div class="preset-row">
               <button type="button" class="btn btn-sm btn-green-soft" data-preset="verde">Escenario Verde (&lt;75%)</button>
@@ -489,34 +524,34 @@
 
             <div class="slider-grid">
               <div class="form-row">
-                <label for="eca-pb">Plomo — Pb (mg/L) <span class="limit-hint">ECA: 0.05</span></label>
+                <label for="eca-pb">Plomo — Pb (mg/L) <span class="limit-hint num">ECA: 0.05</span></label>
                 <div class="range-pair">
                   <input type="range" id="eca-pb-range" min="0" max="0.12" step="0.002" value="0.044" />
-                  <input type="number" id="eca-pb" min="0" max="5" step="0.001" value="0.044" />
+                  <input type="number" id="eca-pb" class="num" min="0" max="5" step="0.001" value="0.044" />
                 </div>
               </div>
 
               <div class="form-row">
-                <label for="eca-as">Arsénico — As (mg/L) <span class="limit-hint">ECA: 0.10</span></label>
+                <label for="eca-as">Arsénico — As (mg/L) <span class="limit-hint num">ECA: 0.10</span></label>
                 <div class="range-pair">
                   <input type="range" id="eca-as-range" min="0" max="0.25" step="0.005" value="0.082" />
-                  <input type="number" id="eca-as" min="0" max="5" step="0.001" value="0.082" />
+                  <input type="number" id="eca-as" class="num" min="0" max="5" step="0.001" value="0.082" />
                 </div>
               </div>
 
               <div class="form-row">
-                <label for="eca-cd">Cadmio — Cd (mg/L) <span class="limit-hint">ECA: 0.01</span></label>
+                <label for="eca-cd">Cadmio — Cd (mg/L) <span class="limit-hint num">ECA: 0.01</span></label>
                 <div class="range-pair">
                   <input type="range" id="eca-cd-range" min="0" max="0.03" step="0.0005" value="0.0085" />
-                  <input type="number" id="eca-cd" min="0" max="2" step="0.0005" value="0.0085" />
+                  <input type="number" id="eca-cd" class="num" min="0" max="2" step="0.0005" value="0.0085" />
                 </div>
               </div>
 
               <div class="form-row">
-                <label for="eca-ph">pH del agua <span class="limit-hint">6.5 – 8.5</span></label>
+                <label for="eca-ph">pH del agua <span class="limit-hint num">6.5 – 8.5</span></label>
                 <div class="range-pair">
                   <input type="range" id="eca-ph-range" min="4.0" max="10.0" step="0.1" value="6.4" />
-                  <input type="number" id="eca-ph" min="0" max="14" step="0.1" value="6.4" />
+                  <input type="number" id="eca-ph" class="num" min="0" max="14" step="0.1" value="6.4" />
                 </div>
               </div>
             </div>
@@ -535,31 +570,37 @@
           <div class="stack-col">
             <div class="card">
               <h3>Resultado técnico ECA D1</h3>
-              <div id="eca-evaluation-details" class="eval-details" style="margin-top:0.35rem;"></div>
+              <div id="eca-evaluation-details" class="eval-details" style="margin-top:0.4rem;"></div>
             </div>
 
             <div id="tech-sms-preview-card" class="card tech-sms-card">
               <div class="junta-item-head">
                 <div>
                   <span class="badge badge-green">Disparo automático 2G GSM</span>
-                  <h3 style="margin-top:0.3rem;margin-bottom:0.2rem;">Vista previa del SMS a regantes</h3>
+                  <h3 style="margin-top:0.35rem;margin-bottom:0.2rem;">Vista previa del SMS a regantes</h3>
                 </div>
-                <span id="tech-sms-len-pill" class="badge badge-info">1 SMS OK</span>
+                <span id="tech-sms-len-pill" class="badge badge-info num">1 SMS OK</span>
               </div>
               <p class="helper-text">Mensaje inmediato que recibirían los agricultores del sector evaluado (sin internet):</p>
 
               <div class="tech-sms-box">
-                <div class="tech-sms-label">Castellano (<span id="tech-sms-es-len">0</span>/160 car.)</div>
+                <div class="tech-sms-label">Castellano (<span id="tech-sms-es-len" class="num">0</span>/160 car.)</div>
                 <p id="tech-sms-es-text" class="tech-sms-text"></p>
               </div>
               <div class="tech-sms-box">
-                <div class="tech-sms-label">Quechua Wanka (<span id="tech-sms-qu-len">0</span>/160 car.)</div>
+                <div class="tech-sms-label">Quechua Wanka (<span id="tech-sms-qu-len" class="num">0</span>/160 car.)</div>
                 <p id="tech-sms-qu-text" class="tech-sms-text"></p>
               </div>
 
               <div class="form-actions">
-                <button type="button" id="btn-tech-speak-sms" class="btn btn-sm btn-outline">🔊 Escuchar SMS</button>
-                <button type="button" id="btn-tech-copy-sms" class="btn btn-sm btn-outline">📋 Copiar SMS</button>
+                <button type="button" id="btn-tech-speak-sms" class="btn btn-sm btn-outline">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Escuchar SMS</span>
+                </button>
+                <button type="button" id="btn-tech-copy-sms" class="btn btn-sm btn-outline">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span>Copiar SMS</span>
+                </button>
               </div>
             </div>
           </div>
@@ -571,7 +612,7 @@
         <div class="two-col-grid">
           <form id="qr-sample-form" class="card form-card">
             <span class="badge badge-info">Rol: Laboratorio UNCP</span>
-            <h3 style="margin-top:0.35rem;">Registrar muestra y Cadena de Custodia QR</h3>
+            <h3 style="margin-top:0.4rem;">Registrar muestra y Cadena de Custodia QR</h3>
             <p class="helper-text">Trazabilidad de campo a laboratorio para cubrir el vacío de datos en tejido vegetal comestible.</p>
 
             <div class="form-row">
@@ -619,8 +660,14 @@
                 <p class="helper-text">Flujo: <strong>Campo &rarr; Laboratorio UNCP &rarr; Validada</strong>.</p>
               </div>
               <div class="export-btns">
-                <button type="button" id="btn-export-csv" class="btn btn-sm btn-outline">⬇ CSV (SINIA)</button>
-                <button type="button" id="btn-export-geojson" class="btn btn-sm btn-outline">⬇ GeoJSON (SINIA)</button>
+                <button type="button" id="btn-export-csv" class="btn btn-sm btn-outline">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  <span>CSV (SINIA)</span>
+                </button>
+                <button type="button" id="btn-export-geojson" class="btn btn-sm btn-outline">
+                  <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  <span>GeoJSON (SINIA)</span>
+                </button>
               </div>
             </div>
             <div id="custody-list" class="custody-list"></div>
@@ -634,24 +681,27 @@
     <!-- =================================================================== -->
     <section id="role-panel-panel" role="tabpanel" aria-labelledby="role-btn-panel" class="role-panel-section hidden">
       <div class="active-view-bar">
-        <span class="active-role-badge badge-role-panel" data-i18n="activeViewPanel">Vista activa: 📊 Panel de Sustentación (SCI y ODS)</span>
+        <span class="active-role-badge">
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          <span data-i18n="activeViewPanel">Vista activa: Panel de Sustentación (SCI y ODS)</span>
+        </span>
         <span class="active-view-hint">Indicadores cuantitativos del informe técnico y demostración de inclusión</span>
       </div>
 
       <div class="two-col-grid">
         <div class="card">
           <span class="badge badge-green">ISO/IEC 21031:2024 · SCI</span>
-          <h3 style="margin-top:0.35rem;">Intensidad de Carbono del Software (R = 3 000 ops/mes)</h3>
-          <p class="helper-text">Factor de red eléctrica: <strong>SEIN Perú = 151.1 g CO₂e/kWh</strong>. Menor valor = menor huella por operación.</p>
+          <h3 style="margin-top:0.45rem;">Intensidad de Carbono del Software (R = 3 000 ops/mes)</h3>
+          <p class="helper-text">Factor de red eléctrica: <strong class="num">SEIN Perú = 151.1 g CO₂e/kWh</strong>. Menor valor implica menor huella por operación.</p>
           <div id="sci-chart" class="bar-chart"></div>
           <div class="callout-green">
-            <strong>Resultado clave:</strong> De servidor local 24/7 (<strong>18.92 g CO₂e/op</strong>) a PWA serverless optimizada (<strong>0.63 g CO₂e/op</strong>) = <strong>-96.7%</strong> de huella (y <strong>-95.2%</strong> / 0.92 g/op bajo idéntico factor SEIN).
+            <strong>Resultado clave:</strong> De servidor local 24/7 (<strong class="num">18.92 g CO₂e/op</strong>) a PWA serverless optimizada (<strong class="num">0.63 g CO₂e/op</strong>) se reduce <strong class="num">-96.7%</strong> la intensidad de carbono (y <strong class="num">-95.2%</strong> / <span class="num">0.92 g/op</span> bajo idéntico factor SEIN).
           </div>
         </div>
 
         <div class="card">
           <span class="badge badge-info">Evaluación Multicriterio · Escala 1 a 4</span>
-          <h3 style="margin-top:0.35rem;">Comparación de alternativas tecnológicas (puntaje sobre 4.00)</h3>
+          <h3 style="margin-top:0.45rem;">Comparación de alternativas tecnológicas (puntaje sobre 4.00)</h3>
           <p class="helper-text">Criterios ponderados: CAPEX/OPEX, operación offline, inclusión 2G/Quechua, trazabilidad y sostenibilidad.</p>
           <div id="alt-chart" class="bar-chart"></div>
         </div>
@@ -670,16 +720,19 @@
 
       <!-- Demostración Quechua Wanka y Accesibilidad -->
       <div class="card mt-lg">
-        <div class="panel-header-row" style="margin-bottom:0.85rem;">
+        <div class="panel-header-row" style="margin-bottom:1rem;">
           <div>
             <span class="badge badge-info">Inclusión Rural · Quechua Wanka y Accesibilidad</span>
-            <h3 style="margin-top:0.35rem;margin-bottom:0.2rem;">Demostración en vivo de idioma, voz y accesibilidad</h3>
-            <p class="helper-text" style="margin:0;">Prueba durante la sustentación el cambio de idioma Castellano / Quechua Wanka, alto contraste, texto grande y lectura por voz.</p>
+            <h3 style="margin-top:0.4rem;margin-bottom:0.25rem;">Demostración en vivo de idioma, voz y accesibilidad</h3>
+            <p class="helper-text" style="margin:0;">Alterna Castellano / Quechua Wanka, alto contraste, texto grande y lectura por voz durante la sustentación.</p>
           </div>
           <div class="inclusion-quick-btns">
             <button type="button" id="mod4-switch-qu" class="btn btn-primary btn-sm">Cambiar a Quechua Wanka</button>
             <button type="button" id="mod4-switch-es" class="btn btn-outline btn-sm">Volver a Castellano</button>
-            <button type="button" id="panel-btn-contrast" class="btn btn-ghost btn-sm">◐ Alto contraste</button>
+            <button type="button" id="panel-btn-contrast" class="btn btn-ghost btn-sm">
+              <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>
+              <span>Alto contraste</span>
+            </button>
             <button type="button" id="panel-btn-large-text" class="btn btn-ghost btn-sm">A+ Texto grande</button>
           </div>
         </div>
@@ -729,11 +782,11 @@
         <span class="green-dot"></span>
         <strong data-i18n="greenBarTitle">Modo Green IT activo</strong>
         <span class="sep">|</span>
-        <span>Carga inicial: <strong id="green-bundle-weight">Calculando…</strong> (&lt; 200 KB)</span>
+        <span>Carga inicial: <strong id="green-bundle-weight" class="num">Calculando…</strong> (&lt; 200 KB)</span>
         <span class="sep">|</span>
         <span>Caché PWA: <strong id="green-sw-status">Verificando…</strong></span>
         <span class="sep">|</span>
-        <span>Ahorro WebP: <strong id="green-webp-saved">0 KB</strong></span>
+        <span>Ahorro WebP: <strong id="green-webp-saved" class="num">0 KB</strong></span>
       </div>
     </div>
   </footer>

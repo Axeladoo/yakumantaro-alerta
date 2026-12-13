@@ -59,7 +59,7 @@ export async function initMainGisMap(containerId, samples = [], reports = []) {
   // Trazo referencial del eje Río Mantaro / Canal CIMIRM
   leaflet
     .polyline(MANTARO_CORRIDOR_LINE, {
-      color: '#0E7490',
+      color: '#14532D',
       weight: 4,
       opacity: 0.85,
       dashArray: '8 6',
@@ -130,7 +130,7 @@ export function updateDynamicMapMarkers(samples = [], reports = []) {
       radius: 8,
       color: '#ffffff',
       weight: 2,
-      fillColor: isValid ? '#15803D' : '#0E7490',
+      fillColor: isValid ? '#15803D' : '#1B7A43',
       fillOpacity: 0.95,
     })
       .addTo(dynamicLayerGroup)

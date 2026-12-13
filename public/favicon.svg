@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="YakuMantaro Alerta">
+  <path d="M32 5 C22 18 12 29 12 39 A20 20 0 0 0 32 59 Z" fill="#14532D"/>
+  <path d="M32 5 C42 18 52 29 52 39 A20 20 0 0 1 32 59 Z" fill="#1B7A43"/>
+  <path d="M32 59 V31 M15 27 L32 41 L49 27 M12 38 L32 53 L52 38" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <circle cx="32" cy="27" r="5.2" fill="#FFFFFF"/>
+  <circle cx="32" cy="27" r="2.5" fill="#14532D"/>
+</svg>
